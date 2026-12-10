@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="da" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agenda-designer: Byg et kursusudkast | Bjorstrup.dk</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Byg et kursusudkast. Træk emner over i din agenda, justér rækkefølgen og send udkastet. Så vender jeg tilbage med et kvalificeret næste skridt.">
+  <link rel="canonical" href="https://bjorstrup.dk/agenda-designer.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:site_name" content="Bjorstrup.dk">
+  <meta property="og:url" content="https://bjorstrup.dk/agenda-designer.html">
+  <meta property="og:title" content="Agenda-designer: Byg et kursusudkast">
+  <meta property="og:description" content="Byg et kursusudkast. Træk emner over i din agenda, justér rækkefølgen og send udkastet. Så vender jeg tilbage med et kvalificeret næste skridt.">
+  <meta property="og:image" content="https://bjorstrup.dk/images/og-bjorstrup.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="agenda-designer.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="tailwind.css">
+</head>
+<body class="course-page bg-white text-gray-800 antialiased" data-default-request-type="designed_agenda">
+  <nav class="site-navigation fixed z-50 pointer-events-none" aria-label="Prim&aelig;r navigation">
+    <div class="site-navigation-inner">
+      <div class="site-navigation-row">
+        <div class="desktop-side-menu bg-white/95 border border-gray-100 px-4 py-4 shadow-md pointer-events-auto">
+          <ul class="desktop-side-menu-list">
+            <li><a href="index.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Forside</a></li>
+            <li><a href="om-undervisningen.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Om undervisningen</a></li>
+            <li><a href="prisberegner.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Priser</a></li>
+            <li><a id="link-agendadesigner-desktop" href="vaelg-kursus.html" class="text-brand font-bold transition-colors" aria-current="page">V&aelig;lg kursus</a></li>
+            <li><a href="testteknikker.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Testteknikker</a></li>
+            <li><a href="billeder.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Billeder</a></li>
+            <li><a href="videoer.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Videoer</a></li>
+            <li><a href="index.html#maalgruppe" class="text-gray-800 hover:text-brand font-medium transition-colors">M&aring;lgruppe</a></li>
+            <li><a href="mailto:Lars@bjorstrup.dk?subject=Book%20en%20uforpligtende%20snak" id="button-contact-desktop" class="nav-primary-cta" data-contact-open>Book en snak</a></li>
+            <li><a id="link-company-info-desktop" href="#kontakt" class="text-gray-800 hover:text-brand font-medium transition-colors">Firmaoplysninger</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="mobile-menu-panel hidden bg-white shadow-lg pointer-events-auto">
+    <ul class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+      <li><a href="index.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Forside</a></li>
+      <li><a href="om-undervisningen.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Om undervisningen</a></li>
+      <li><a href="prisberegner.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Priser</a></li>
+      <li><a id="link-agendadesigner-mobile" href="vaelg-kursus.html" class="block px-3 py-2 text-brand bg-gray-50 font-bold" aria-current="page">V&aelig;lg kursus</a></li>
+      <li><a href="testteknikker.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Testteknikker</a></li>
+      <li><a href="billeder.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Billeder</a></li>
+      <li><a href="videoer.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Videoer</a></li>
+      <li><a href="index.html#maalgruppe" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">M&aring;lgruppe</a></li>
+      <li><a href="mailto:Lars@bjorstrup.dk?subject=Book%20en%20uforpligtende%20snak" id="button-contact-mobile" class="block w-full px-3 py-2 text-left hover:bg-gray-50 mobile-menu-primary" data-contact-open>Book en snak</a></li>
+      <li><a id="link-company-info-mobile" href="#kontakt" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Firmaoplysninger</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <section class="course-page-hero"><div class="course-page-content"><div class="course-page-heading"><p class="pricing-mini-kicker">Design selv</p><h1>Byg et <span class="text-brand">kursusudkast</span></h1><p>Træk emner over i din agenda, justér rækkefølgen og send udkastet. Så vender jeg tilbage med et kvalificeret næste skridt.</p></div></div></section>
+    <section class="course-page-main" data-agenda-designer><div class="course-page-content agenda-designer-shell">
+      <div class="agenda-panel module-library" aria-labelledby="module-library-title"><div class="agenda-panel-heading"><h2 id="module-library-title">Emner</h2><span data-module-count></span></div><div class="module-list" data-module-list></div></div>
+      <div class="agenda-panel agenda-builder" aria-labelledby="agenda-title"><div class="agenda-panel-heading agenda-builder-heading"><div><h2 id="agenda-title">Din agenda</h2></div><button class="agenda-ghost-button" type="button" data-clear-agenda>Ryd</button></div><div class="agenda-dropzone" data-dropzone><p data-empty-agenda>Træk emner hertil eller brug knapperne på emnerne.</p><ol class="agenda-list" data-agenda-list></ol></div><form class="lead-form" data-lead-form data-request-form="designed_agenda" novalidate><div class="lead-form-grid"><label><span>Navn</span><input type="text" name="name" autocomplete="name" required></label><label><span>Firma</span><input type="text" name="company" autocomplete="organization" required></label><label><span>Email</span><input type="email" name="email" autocomplete="email" required></label></div><label class="agenda-consent"><input type="checkbox" name="consent" required><span>Jeg accepterer, at bjorstrup.dk må kontakte mig om den agenda, jeg sender.</span></label><label class="agenda-message"><span>Kort besked eller kommentar (valgfri)</span><textarea name="message" rows="3" placeholder="Skriv evt. lidt om jeres team, behov eller hvad du gerne vil have hjælp til."></textarea></label><div class="agenda-form-actions"><button class="agenda-submit-button" type="submit" data-submit-button>Send forespørgsel</button><p class="form-status" role="status" aria-live="polite" data-form-status></p></div></form></div>
+    </div></section>
+  </main>
+  <footer id="kontakt" class="bg-brand-dark text-white py-16"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="grid grid-cols-1 md:grid-cols-3 gap-8"><div><img src="images/Logo Bjorstrup 13.png" alt="Bjorstrup.dk" class="h-12 w-auto mb-6 invert brightness-0"><p class="text-white/80">Du er meget velkommen til at kontakte mig for en uforpligtende snak.</p></div><div><h2 class="text-xl font-semibold mb-4">Kontakt</h2><p class="text-white/80"><a href="tel:+4527208017">27 20 80 17</a><br><a href="mailto:Lars@bjorstrup.dk">Lars@bjorstrup.dk</a></p></div><div><h2 class="text-xl font-semibold mb-4">Firmaoplysninger</h2><p class="text-white/80">CVR-nr: DK44239035<br>Valbygårdsvej 45, 1.tv<br>2500 Valby</p></div></div><div class="border-t border-white/20 mt-12 pt-8 text-center text-white/60 text-sm">Bjorstrup.dk en del af EyeSnack ApS. Alle rettigheder forbeholdes.</div></div></footer>
+  <div class="mobile-sticky-cta" aria-label="Hurtige handlinger">
+    <button id="mobile-menu-btn" class="mobile-menu-toggle-button" type="button" aria-label="&Aring;bn menu" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
+    <a href="mailto:Lars@bjorstrup.dk?subject=Book%20en%20uforpligtende%20snak" data-contact-open>Book en snak</a>
+  </div>
+  <div class="agenda-modal-backdrop contact-modal-backdrop" data-contact-modal hidden><div class="agenda-modal contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title"><button class="agenda-modal-close" type="button" aria-label="Luk kontaktformular" data-contact-close>&times;</button><h3 id="contact-modal-title">Book en uforpligtende snak</h3><p>Skriv kort om jeres team, så vender jeg tilbage.</p><form class="lead-form contact-form" data-contact-form novalidate><div class="contact-form-grid"><label><span>Navn</span><input type="text" name="name" autocomplete="name" required></label><label><span>Firma</span><input type="text" name="company" autocomplete="organization" required></label><label><span>Email</span><input type="email" name="email" autocomplete="email" required></label><label><span>Telefon <small>(valgfrit)</small></span><input type="tel" name="phone" autocomplete="tel"></label><label class="contact-message"><span>Besked</span><textarea name="message" rows="5" required></textarea></label></div><label class="agenda-consent contact-consent"><input type="checkbox" name="consent" required><span>Jeg accepterer, at bjorstrup.dk må kontakte mig om min besked.</span></label><div class="agenda-form-actions"><button class="agenda-submit-button" type="submit" data-contact-submit>Send forespørgsel</button><p class="form-status" role="status" aria-live="polite" data-contact-status></p></div></form></div></div>
+  <script>const btn = document.getElementById('mobile-menu-btn'); const menu = document.getElementById('mobile-menu'); if (btn && menu) { btn.addEventListener('click', () => { const isOpen = menu.classList.toggle('hidden') === false; btn.setAttribute('aria-expanded', String(isOpen)); }); menu.querySelectorAll('a, button').forEach((link) => link.addEventListener('click', () => { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); })); }</script>
+</body>
+</html>

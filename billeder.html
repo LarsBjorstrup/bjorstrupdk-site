@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="da" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <title>Billeder: Praksisnær og visuel læring | Bjorstrup.dk</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Her er eksempler på billeder og illustrationer fra nogle af mine forløb og workshops: deltagere i gang med øvelser, visuelle modeller og tavler.">
+  <link rel="canonical" href="https://bjorstrup.dk/billeder.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:site_name" content="Bjorstrup.dk">
+  <meta property="og:url" content="https://bjorstrup.dk/billeder.html">
+  <meta property="og:title" content="Billeder: Praksisnær og visuel læring">
+  <meta property="og:description" content="Her er eksempler på billeder og illustrationer fra nogle af mine forløb og workshops: deltagere i gang med øvelser, visuelle modeller og tavler.">
+  <meta property="og:image" content="https://bjorstrup.dk/images/og-bjorstrup.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="agenda-designer.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="app.js" defer></script>
+  <style>
+    .about-section {
+      padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+    }
+
+    .about-section-alt {
+      background: #f8faf7;
+      border-block: 1px solid rgba(58, 125, 43, 0.14);
+    }
+
+    .about-card {
+      border: 1px solid rgba(58, 125, 43, 0.18);
+      border-radius: 0.75rem;
+      background: #ffffff;
+      box-shadow: 0 18px 42px rgba(17, 24, 39, 0.07);
+    }
+
+    .about-heading {
+      margin: 0;
+      color: #111827;
+      font-size: clamp(1.9rem, 3vw, 2.45rem);
+      line-height: 1.12;
+      font-weight: 850;
+    }
+
+    .about-lede {
+      margin: 0;
+      color: #4b5563;
+      font-size: clamp(1.02rem, 2vw, 1.18rem);
+      line-height: 1.65;
+    }
+
+    .about-jump-nav {
+      border-top: 1px solid rgba(58, 125, 43, 0.12);
+      border-bottom: 1px solid rgba(58, 125, 43, 0.12);
+      background: #f8faf7;
+    }
+
+    .about-jump-nav-inner {
+      width: min(72rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 1.1rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-jump-nav a {
+      display: inline-flex;
+      box-sizing: border-box;
+      min-height: 2.45rem;
+      min-width: 0;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(58, 125, 43, 0.25);
+      border-radius: 999px;
+      background: #ffffff;
+      color: #28571e;
+      padding: 0.6rem 0.95rem;
+      font-size: 0.9rem;
+      font-weight: 850;
+      transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .about-jump-nav a:hover,
+    .about-jump-nav a:focus-visible {
+      background: #28571e;
+      border-color: #28571e;
+      color: #ffffff;
+      outline: none;
+    }
+
+    #billeder [data-gallery-grid] > div {
+      cursor: zoom-in;
+    }
+
+    #billeder [data-gallery-grid] > div:focus-visible {
+      outline: 3px solid rgba(58, 125, 43, 0.45);
+      outline-offset: 4px;
+    }
+
+    .gallery-lightbox-open {
+      overflow: hidden;
+    }
+
+    .gallery-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: grid;
+      place-items: center;
+      background: rgba(6, 12, 5, 0.9);
+      padding: clamp(1rem, 3vw, 2rem);
+    }
+
+    .gallery-lightbox[hidden] {
+      display: none;
+    }
+
+    .gallery-lightbox-image {
+      max-width: min(94vw, 76rem);
+      max-height: min(84vh, 54rem);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 0.35rem;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .gallery-lightbox-button {
+      position: absolute;
+      z-index: 1;
+      display: inline-flex;
+      width: 3rem;
+      height: 3rem;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.42);
+      color: #ffffff;
+      font-size: 2rem;
+      line-height: 1;
+      transition: background 160ms ease, transform 160ms ease, border-color 160ms ease;
+    }
+
+    .gallery-lightbox-button:hover,
+    .gallery-lightbox-button:focus-visible {
+      background: rgba(0, 0, 0, 0.62);
+      border-color: rgba(255, 255, 255, 0.72);
+      outline: none;
+      transform: scale(1.04);
+    }
+
+    .gallery-lightbox-close {
+      top: max(1rem, env(safe-area-inset-top));
+      right: max(1rem, env(safe-area-inset-right));
+      font-size: 2.2rem;
+      padding-bottom: 0.2rem;
+    }
+
+    .gallery-lightbox-prev,
+    .gallery-lightbox-next {
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .gallery-lightbox-prev:hover,
+    .gallery-lightbox-prev:focus-visible,
+    .gallery-lightbox-next:hover,
+    .gallery-lightbox-next:focus-visible {
+      transform: translateY(-50%) scale(1.04);
+    }
+
+    .gallery-lightbox-prev {
+      left: max(1rem, env(safe-area-inset-left));
+    }
+
+    .gallery-lightbox-next {
+      right: max(1rem, env(safe-area-inset-right));
+    }
+
+    @media (max-width: 760px) {
+      .gallery-lightbox {
+        padding: 4.5rem 0.85rem 5.25rem;
+      }
+
+      .gallery-lightbox-image {
+        max-width: 100%;
+        max-height: 76vh;
+      }
+
+      .gallery-lightbox-button {
+        width: 2.75rem;
+        height: 2.75rem;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .about-jump-nav-inner {
+        width: min(100% - 3rem, 22rem);
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .about-jump-nav a {
+        padding-right: 0.7rem;
+        padding-left: 0.7rem;
+        text-align: center;
+      }
+
+      .about-jump-nav a:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="tailwind.css">
+</head>
+<body class="course-page bg-white text-gray-800 antialiased">
+  <nav class="site-navigation fixed z-50 pointer-events-none" aria-label="Prim&aelig;r navigation">
+    <div class="site-navigation-inner">
+      <div class="site-navigation-row">
+        <div class="desktop-side-menu bg-white/95 border border-gray-100 px-4 py-4 shadow-md pointer-events-auto">
+          <ul class="desktop-side-menu-list">
+            <li><a href="index.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Forside</a></li>
+            <li><a href="om-undervisningen.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Om undervisningen</a></li>
+            <li><a href="prisberegner.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Priser</a></li>
+            <li><a id="link-agendadesigner-desktop" href="vaelg-kursus.html" class="text-gray-800 hover:text-brand font-medium transition-colors">V&aelig;lg kursus</a></li>
+            <li><a href="testteknikker.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Testteknikker</a></li>
+            <li><a href="billeder.html" class="text-brand font-bold transition-colors" aria-current="page">Billeder</a></li>
+            <li><a href="videoer.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Videoer</a></li>
+            <li><a href="index.html#maalgruppe" class="text-gray-800 hover:text-brand font-medium transition-colors">M&aring;lgruppe</a></li>
+            <li><a href="mailto:Lars@bjorstrup.dk?subject=Book%20en%20uforpligtende%20snak" id="button-contact-desktop" class="nav-primary-cta" data-contact-open>Book en snak</a></li>
+            <li><a id="link-company-info-desktop" href="#kontakt" class="text-gray-800 hover:text-brand font-medium transition-colors">Firmaoplysninger</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="mobile-menu-panel hidden bg-white shadow-lg pointer-events-auto">
+    <ul class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+      <li><a href="index.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Forside</a></li>
+      <li><a href="om-undervisningen.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Om undervisningen</a></li>
+      <li><a href="prisberegner.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Priser</a></li>
+      <li><a id="link-agendadesigner-mobile" href="vaelg-kursus.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">V&aelig;lg kursus</a></li>
+      <li><a href="testteknikker.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Testteknikker</a></li>
+      <li><a href="billeder.html" class="block px-3 py-2 text-brand bg-gray-50 font-bold" aria-current="page">Billeder</a></li>
+      <li><a href="videoer.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Videoer</a></li>
+      <li><a href="index.html#maalgruppe" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">M&aring;lgruppe</a></li>
+      <li><a href="mailto:Lars@bjorstrup.dk?subject=Book%20en%20uforpligtende%20snak" id="button-contact-mobile" class="block w-full px-3 py-2 text-left hover:bg-gray-50 mobile-menu-primary" data-contact-open>Book en snak</a></li>
+      <li><a id="link-company-info-mobile" href="#kontakt" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Firmaoplysninger</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <section class="course-page-hero">
+      <div class="course-page-content">
+        <div class="course-page-heading max-w-4xl">
+          <p class="pricing-mini-kicker">Billeder</p>
+          <h1>Praksisnær og <span class="text-brand">visuel læring</span></h1>
+          <p>Her er eksempler på billeder og illustrationer fra nogle af mine forløb og workshops: deltagere i gang med øvelser, visuelle modeller, tavler og den energi, jeg oplever, når vi kobler teori og praksis i undervisningen.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="billeder" class="about-section about-section-alt">
+      <div class="course-page-content">
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 lg:gap-6" data-gallery-grid>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/1773699335830-480.webp 480w, images/1773699335830-960.webp 960w, images/1773699335830-1063.webp 1063w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/1773699335830.jpg" alt="Lars ved flipchart med post-its" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1063" height="1063" loading="lazy" decoding="async" data-full="images/1773699335830-1063.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/1770061972896-480.webp 480w, images/1770061972896-960.webp 960w, images/1770061972896-1280.webp 1280w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/1770061972896.jpg" alt="Deltagere der interagerer ved tavlen" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1280" height="1707" loading="lazy" decoding="async" data-full="images/1770061972896-1280.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/1679592544134-480.webp 480w, images/1679592544134-960.webp 960w, images/1679592544134-1108.webp 1108w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/1679592544134.jpg" alt="Grafisk facilitering og modeller" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1108" height="1478" loading="lazy" decoding="async" data-full="images/1679592544134-1108.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/1770061970585-480.webp 480w, images/1770061970585-960.webp 960w, images/1770061970585-1280.webp 1280w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/1770061970585.jpg" alt="Gruppediskussion og samarbejde" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1280" height="1707" loading="lazy" decoding="async" data-full="images/1770061970585-1280.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/1663790500003-480.webp 480w, images/1663790500003-960.webp 960w, images/1663790500003-1053.webp 1053w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/1663790500003.jpg" alt="Kreativ tegning af øje" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1053" height="1404" loading="lazy" decoding="async" data-full="images/1663790500003-1053.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/1770061968424-480.webp 480w, images/1770061968424-960.webp 960w, images/1770061968424-1280.webp 1280w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/1770061968424.jpg" alt="Stemning fra mødelokalet" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1280" height="1707" loading="lazy" decoding="async" data-full="images/1770061968424-1280.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/demant-kursus-2026-01-gruppeselfie-480.webp 480w, images/demant-kursus-2026-01-gruppeselfie-960.webp 960w, images/demant-kursus-2026-01-gruppeselfie-1600.webp 1600w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/demant-kursus-2026-01-gruppeselfie.jpg" alt="Glade kursusdeltagere samlet til gruppeselfie" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1600" height="1600" loading="lazy" decoding="async" data-full="images/demant-kursus-2026-01-gruppeselfie-1600.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/demant-kursus-2026-02-deltagere-smil-480.webp 480w, images/demant-kursus-2026-02-deltagere-smil-960.webp 960w, images/demant-kursus-2026-02-deltagere-smil-1276.webp 1276w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/demant-kursus-2026-02-deltagere-smil.jpg" alt="Smilende deltagere fra kursusdagen" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1276" height="1276" loading="lazy" decoding="async" data-full="images/demant-kursus-2026-02-deltagere-smil-1276.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/demant-kursus-2026-03-testillustration-446.webp 446w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/demant-kursus-2026-03-testillustration.png" alt="Illustration om accepttest og defekter" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="446" height="446" loading="lazy" decoding="async" data-full="images/demant-kursus-2026-03-testillustration-446.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/demant-kursus-2026-04-deltagere-ved-bord-480.webp 480w, images/demant-kursus-2026-04-deltagere-ved-bord-960.webp 960w, images/demant-kursus-2026-04-deltagere-ved-bord-1600.webp 1600w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/demant-kursus-2026-04-deltagere-ved-bord.jpg" alt="Kursusdeltagere ved bord under workshop" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1600" height="1600" loading="lazy" decoding="async" data-full="images/demant-kursus-2026-04-deltagere-ved-bord-1600.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/demant-kursus-2026-05-aebler-i-vand-480.webp 480w, images/demant-kursus-2026-05-aebler-i-vand-960.webp 960w, images/demant-kursus-2026-05-aebler-i-vand-1600.webp 1600w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/demant-kursus-2026-05-aebler-i-vand.jpg" alt="Æbler i vand som del af visuel kursusstemning" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1600" height="1600" loading="lazy" decoding="async" data-full="images/demant-kursus-2026-05-aebler-i-vand-1600.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/demant-kursus-2026-06-workshop-grupper-480.webp 480w, images/demant-kursus-2026-06-workshop-grupper-960.webp 960w, images/demant-kursus-2026-06-workshop-grupper-1600.webp 1600w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/demant-kursus-2026-06-workshop-grupper.jpg" alt="Deltagere arbejder i grupper under kursus" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1600" height="1600" loading="lazy" decoding="async" data-full="images/demant-kursus-2026-06-workshop-grupper-1600.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/demant-kursus-2026-07-koekkenillustration-424.webp 424w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/demant-kursus-2026-07-koekkenillustration.png" alt="Illustration brugt i undervisningen" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="424" height="424" loading="lazy" decoding="async" data-full="images/demant-kursus-2026-07-koekkenillustration-424.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/demant-kursus-2026-08-gruppearbejde-ved-vindue-480.webp 480w, images/demant-kursus-2026-08-gruppearbejde-ved-vindue-960.webp 960w, images/demant-kursus-2026-08-gruppearbejde-ved-vindue-1600.webp 1600w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/demant-kursus-2026-08-gruppearbejde-ved-vindue.jpg" alt="Gruppearbejde ved vinduet under kurset" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1600" height="1600" loading="lazy" decoding="async" data-full="images/demant-kursus-2026-08-gruppearbejde-ved-vindue-1600.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/demant-kursus-2026-09-deltagere-ved-bord-480.webp 480w, images/demant-kursus-2026-09-deltagere-ved-bord-960.webp 960w, images/demant-kursus-2026-09-deltagere-ved-bord-1600.webp 1600w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/demant-kursus-2026-09-deltagere-ved-bord.jpg" alt="Deltagere ved bord under undervisning" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1600" height="1600" loading="lazy" decoding="async" data-full="images/demant-kursus-2026-09-deltagere-ved-bord-1600.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/demant-kursus-2026-10-gruppearbejde-i-lokale-480.webp 480w, images/demant-kursus-2026-10-gruppearbejde-i-lokale-960.webp 960w, images/demant-kursus-2026-10-gruppearbejde-i-lokale-1600.webp 1600w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/demant-kursus-2026-10-gruppearbejde-i-lokale.jpg" alt="Kursusdeltagere i gruppearbejde i undervisningslokalet" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1600" height="1600" loading="lazy" decoding="async" data-full="images/demant-kursus-2026-10-gruppearbejde-i-lokale-1600.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/aka-it-workshop-2026-01-480.webp 480w, images/aka-it-workshop-2026-01-960.webp 960w, images/aka-it-workshop-2026-01-1400.webp 1400w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/aka-it-workshop-2026-01.jpg" alt="Deltagere arbejder i grupper under AKA-IT workshop" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1400" height="1400" loading="lazy" decoding="async" data-full="images/aka-it-workshop-2026-01-1400.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/demant-kursus-2026-11-oevelse-paa-projektor-480.webp 480w, images/demant-kursus-2026-11-oevelse-paa-projektor-960.webp 960w, images/demant-kursus-2026-11-oevelse-paa-projektor-1600.webp 1600w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/demant-kursus-2026-11-oevelse-paa-projektor.jpg" alt="Øvelse vist på projektor under undervisning" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1600" height="1600" loading="lazy" decoding="async" data-full="images/demant-kursus-2026-11-oevelse-paa-projektor-1600.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/aka-it-workshop-2026-02-480.webp 480w, images/aka-it-workshop-2026-02-960.webp 960w, images/aka-it-workshop-2026-02-1400.webp 1400w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/aka-it-workshop-2026-02.jpg" alt="Deltagere samarbejder om øvelse ved bordet" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1400" height="1400" loading="lazy" decoding="async" data-full="images/aka-it-workshop-2026-02-1400.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/demant-kursus-2026-12-deltagere-lytter-480.webp 480w, images/demant-kursus-2026-12-deltagere-lytter-960.webp 960w, images/demant-kursus-2026-12-deltagere-lytter-1600.webp 1600w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/demant-kursus-2026-12-deltagere-lytter.jpg" alt="Deltagere lytter og smiler under kursus" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1600" height="1600" loading="lazy" decoding="async" data-full="images/demant-kursus-2026-12-deltagere-lytter-1600.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/aka-it-workshop-2026-03-480.webp 480w, images/aka-it-workshop-2026-03-960.webp 960w, images/aka-it-workshop-2026-03-1400.webp 1400w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/aka-it-workshop-2026-03.jpg" alt="Tre deltagere arbejder med workshopmateriale" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1400" height="1400" loading="lazy" decoding="async" data-full="images/aka-it-workshop-2026-03-1400.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/demant-kursus-2026-13-gruppe-med-laptop-480.webp 480w, images/demant-kursus-2026-13-gruppe-med-laptop-960.webp 960w, images/demant-kursus-2026-13-gruppe-med-laptop-1600.webp 1600w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/demant-kursus-2026-13-gruppe-med-laptop.jpg" alt="Kursusgruppe med laptop og workshopmateriale" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1600" height="1600" loading="lazy" decoding="async" data-full="images/demant-kursus-2026-13-gruppe-med-laptop-1600.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/aka-it-workshop-2026-04-480.webp 480w, images/aka-it-workshop-2026-04-960.webp 960w, images/aka-it-workshop-2026-04-1400.webp 1400w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/aka-it-workshop-2026-04.jpg" alt="Gruppe analyserer øvelse ved bordet" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1400" height="1400" loading="lazy" decoding="async" data-full="images/aka-it-workshop-2026-04-1400.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/demant-kursus-2026-14-samtale-ved-bord-480.webp 480w, images/demant-kursus-2026-14-samtale-ved-bord-960.webp 960w, images/demant-kursus-2026-14-samtale-ved-bord-1600.webp 1600w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/demant-kursus-2026-14-samtale-ved-bord.jpg" alt="Samtale ved bord under kursusworkshop" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1600" height="1600" loading="lazy" decoding="async" data-full="images/demant-kursus-2026-14-samtale-ved-bord-1600.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/aka-it-workshop-2026-05-480.webp 480w, images/aka-it-workshop-2026-05-960.webp 960w, images/aka-it-workshop-2026-05-1400.webp 1400w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/aka-it-workshop-2026-05.jpg" alt="Deltagere samles om praktisk workshopøvelse" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1400" height="1400" loading="lazy" decoding="async" data-full="images/aka-it-workshop-2026-05-1400.webp" /></picture>
+          </div>
+          <div class="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
+            <picture><source type="image/webp" srcset="images/demant-kursus-2026-15-undervisning-med-laptop-480.webp 480w, images/demant-kursus-2026-15-undervisning-med-laptop-960.webp 960w, images/demant-kursus-2026-15-undervisning-med-laptop-1600.webp 1600w" sizes="(max-width: 767px) 50vw, 33vw"><img src="images/demant-kursus-2026-15-undervisning-med-laptop.jpg" alt="Undervisning med laptop og deltagere i lokalet" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" width="1600" height="1600" loading="lazy" decoding="async" data-full="images/demant-kursus-2026-15-undervisning-med-laptop-1600.webp" /></picture>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="gallery-lightbox" data-gallery-lightbox role="dialog" aria-modal="true" aria-label="Billedfremviser" hidden>
+    <button class="gallery-lightbox-button gallery-lightbox-close" type="button" aria-label="Luk billedfremviser" data-gallery-close>&times;</button>
+    <button class="gallery-lightbox-button gallery-lightbox-prev" type="button" aria-label="Forrige billede" data-gallery-prev>&lsaquo;</button>
+    <img class="gallery-lightbox-image" src="" alt="" draggable="false" data-gallery-image />
+    <button class="gallery-lightbox-button gallery-lightbox-next" type="button" aria-label="Næste billede" data-gallery-next>&rsaquo;</button>
+  </div>
+
+  <footer id="kontakt" class="bg-brand-dark text-white py-16"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="grid grid-cols-1 md:grid-cols-3 gap-8"><div><img src="images/Logo Bjorstrup 13.png" alt="Bjorstrup.dk" class="h-12 w-auto mb-6 invert brightness-0"><p class="text-white/80">Du er meget velkommen til at kontakte mig for en uforpligtende snak.</p></div><div><h2 class="text-xl font-semibold mb-4">Kontakt</h2><p class="text-white/80"><a href="tel:+4527208017">27 20 80 17</a><br><a href="mailto:Lars@bjorstrup.dk">Lars@bjorstrup.dk</a></p></div><div><h2 class="text-xl font-semibold mb-4">Firmaoplysninger</h2><p class="text-white/80">CVR-nr: DK44239035<br>Valbygårdsvej 45, 1.tv<br>2500 Valby</p></div></div><div class="border-t border-white/20 mt-12 pt-8 text-center text-white/60 text-sm">Bjorstrup.dk en del af EyeSnack ApS. Alle rettigheder forbeholdes.</div></div></footer>
+  <div class="mobile-sticky-cta" aria-label="Hurtige handlinger">
+    <button id="mobile-menu-btn" class="mobile-menu-toggle-button" type="button" aria-label="&Aring;bn menu" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
+    <a href="mailto:Lars@bjorstrup.dk?subject=Book%20en%20uforpligtende%20snak" data-contact-open>Book en snak</a>
+  </div>
+  <div class="agenda-modal-backdrop contact-modal-backdrop" data-contact-modal hidden><div class="agenda-modal contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title"><button class="agenda-modal-close" type="button" aria-label="Luk kontaktformular" data-contact-close>&times;</button><h3 id="contact-modal-title">Book en uforpligtende snak</h3><p>Skriv kort om jeres team, så vender jeg tilbage.</p><form class="lead-form contact-form" data-contact-form novalidate><div class="contact-form-grid"><label><span>Navn</span><input type="text" name="name" autocomplete="name" required></label><label><span>Firma</span><input type="text" name="company" autocomplete="organization" required></label><label><span>Email</span><input type="email" name="email" autocomplete="email" required></label><label><span>Telefon <small>(valgfrit)</small></span><input type="tel" name="phone" autocomplete="tel"></label><label class="contact-message"><span>Besked</span><textarea name="message" rows="5" required></textarea></label></div><label class="agenda-consent contact-consent"><input type="checkbox" name="consent" required><span>Jeg accepterer, at bjorstrup.dk må kontakte mig om min besked.</span></label><div class="agenda-form-actions"><button class="agenda-submit-button" type="submit" data-contact-submit>Send forespørgsel</button><p class="form-status" role="status" aria-live="polite" data-contact-status></p></div></form></div></div>
+  <script>
+    const btn = document.getElementById('mobile-menu-btn'); const menu = document.getElementById('mobile-menu');
+    if (btn && menu) { btn.addEventListener('click', () => { const isOpen = menu.classList.toggle('hidden') === false; btn.setAttribute('aria-expanded', String(isOpen)); }); menu.querySelectorAll('a, button').forEach((link) => link.addEventListener('click', () => { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); })); }
+
+    const galleryGrid = document.querySelector('[data-gallery-grid]');
+    const galleryLightbox = document.querySelector('[data-gallery-lightbox]');
+    const galleryLightboxImage = document.querySelector('[data-gallery-image]');
+    const galleryClose = document.querySelector('[data-gallery-close]');
+    const galleryPrev = document.querySelector('[data-gallery-prev]');
+    const galleryNext = document.querySelector('[data-gallery-next]');
+    const galleryImages = galleryGrid ? Array.from(galleryGrid.querySelectorAll('img')) : [];
+    let galleryIndex = 0;
+    let galleryPreviousFocus = null;
+
+    function showGalleryImage(index) {
+      if (!galleryImages.length || !galleryLightboxImage) return;
+      galleryIndex = (index + galleryImages.length) % galleryImages.length;
+      const image = galleryImages[galleryIndex];
+      galleryLightboxImage.src = image.dataset.full || image.currentSrc || image.src;
+      galleryLightboxImage.alt = image.alt || '';
+    }
+
+    function openGallery(index) {
+      if (!galleryLightbox) return;
+      galleryPreviousFocus = document.activeElement;
+      showGalleryImage(index);
+      galleryLightbox.hidden = false;
+      document.body.classList.add('gallery-lightbox-open');
+      galleryClose?.focus();
+    }
+
+    function closeGallery() {
+      if (!galleryLightbox) return;
+      galleryLightbox.hidden = true;
+      document.body.classList.remove('gallery-lightbox-open');
+      galleryLightboxImage.removeAttribute('src');
+      if (galleryPreviousFocus && typeof galleryPreviousFocus.focus === 'function') {
+        galleryPreviousFocus.focus();
+      }
+    }
+
+    galleryImages.forEach((image, index) => {
+      image.draggable = false;
+      const item = image.closest('[data-gallery-grid] > div');
+      if (!item) return;
+      item.setAttribute('role', 'button');
+      item.setAttribute('tabindex', '0');
+      item.setAttribute('aria-label', `Åbn billede ${index + 1} af ${galleryImages.length}`);
+      item.addEventListener('click', () => openGallery(index));
+      item.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openGallery(index);
+        }
+      });
+    });
+
+    galleryPrev?.addEventListener('click', () => showGalleryImage(galleryIndex - 1));
+    galleryNext?.addEventListener('click', () => showGalleryImage(galleryIndex + 1));
+    galleryClose?.addEventListener('click', closeGallery);
+    galleryLightbox?.addEventListener('click', (event) => {
+      if (event.target === galleryLightbox) closeGallery();
+    });
+    galleryLightboxImage?.addEventListener('contextmenu', (event) => event.preventDefault());
+    document.addEventListener('keydown', (event) => {
+      if (!galleryLightbox || galleryLightbox.hidden) return;
+      if (event.key === 'Escape') closeGallery();
+      if (event.key === 'ArrowLeft') showGalleryImage(galleryIndex - 1);
+      if (event.key === 'ArrowRight') showGalleryImage(galleryIndex + 1);
+    });
+  </script>
+</body>
+</html>

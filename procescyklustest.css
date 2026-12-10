@@ -1,0 +1,2821 @@
+/* Procescyklustest (PCT) - læringsværktøj. Alle klasser har præfikset pct-. */
+
+.pct-section {
+  padding: 1rem 0 clamp(3rem, 6vw, 4.5rem);
+  background: #ffffff;
+}
+
+/* Toppen er holdt på én linje, så tekst og diagram kan være på skærmen uden at scrolle. */
+.pct-section .course-choice-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.9rem;
+  align-items: baseline;
+  max-width: none;
+  margin-bottom: 0.75rem;
+}
+
+.pct-section .course-choice-heading .pricing-mini-kicker {
+  font-size: 0.72rem;
+}
+
+.pct-section .course-choice-heading h1 {
+  margin: 0;
+  color: #111827;
+  font-size: 1.3rem;
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+/* Den indledende sætning står på introens første side. */
+.pct-section .course-choice-heading > p:not(.pricing-mini-kicker) {
+  display: none;
+}
+
+html.pct-noscroll {
+  overflow: hidden;
+}
+
+#pct-app {
+  --pct-green: #3a7d2b;
+  --pct-dark: #28571e;
+  --pct-ink: #111827;
+  --pct-muted: #6b7280;
+  --pct-line: rgba(58, 125, 43, 0.22);
+  --pct-hand: 'Patrick Hand', 'Comic Sans MS', cursive;
+  color: #1f2937;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+#pct-app [hidden] {
+  display: none !important;
+}
+
+/* ---------- trinindikator ---------- */
+.pct-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.1rem;
+  align-items: flex-start;
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+
+/* Ramme om hele trinrækken, så det er tydeligt, at den ikke er en del af diagrammet. */
+.pct-track {
+  margin: 2rem 0 0;
+  padding: 0.85rem 1rem 1rem;
+  border: 1px solid var(--pct-line);
+  border-radius: 0.75rem;
+  background: #f5f9f2;
+}
+
+.pct-track-label {
+  margin: 0;
+  color: var(--pct-dark);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.pct-track-hint {
+  margin: 0.2rem 0 0.8rem;
+  color: var(--pct-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.pct-track .pct-steps {
+  margin: 0;
+}
+
+/* Trinrækken er delt i faser. Byggefasen har to spor: ét for hvert level. */
+.pct-phase {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+}
+
+.pct-phase-name {
+  color: var(--pct-muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pct-phase.is-now .pct-phase-name {
+  color: var(--pct-dark);
+}
+
+.pct-phase-steps {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pct-lanes {
+  display: grid;
+  gap: 0.3rem;
+  border: 2px solid var(--pct-line);
+  border-top: 0;
+  border-bottom: 0;
+  border-radius: 0.6rem;
+  padding: 0 0.55rem;
+}
+
+.pct-lane {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.pct-lane-name {
+  min-width: 3.2rem;
+  color: var(--pct-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pct-lane.is-on .pct-lane-name {
+  color: var(--pct-dark);
+}
+
+.pct-stepbtn {
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 2px solid var(--pct-line);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--pct-muted);
+  font-family: var(--pct-hand);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pct-stepbtn.is-past {
+  border-color: var(--pct-green);
+  color: var(--pct-dark);
+  background: #eef6ec;
+}
+
+.pct-stepbtn[aria-current='step'] {
+  border-color: var(--pct-dark);
+  background: var(--pct-dark);
+  color: #ffffff;
+}
+
+/* ---------- scene: tekst, diagram, skema ---------- */
+.pct-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.pct-a,
+.pct-b {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.pct-a > *,
+.pct-b > * {
+  margin: 0;
+}
+
+.pct-diagram,
+.pct-figure {
+  position: relative;
+  border: 1px solid var(--pct-line);
+  border-radius: 0.75rem;
+  padding: 0.5rem;
+  background: #fffef8;
+}
+
+.pct-diagram.can-zoom .pct-svg {
+  cursor: zoom-in;
+}
+
+.pct-zoombtn {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  z-index: 2;
+  border: 1px solid var(--pct-line);
+  border-radius: 999px;
+  padding: 0.15rem 0.65rem;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--pct-dark);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.pct-zoombtn:hover {
+  border-color: var(--pct-green);
+  background: #eef6ec;
+}
+
+.pct-figure-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 0.5rem;
+}
+
+.pct-figure-photo {
+  margin: 0;
+}
+
+.pct-figure-cap {
+  margin-top: 0.35rem;
+  color: var(--pct-muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+/* Forstørret diagram: fylder hele skærmen og kan scrolles. Det er det samme diagram,
+   så klik og tegnede testscenarier følger med. */
+.pct-stage .pct-diagram.is-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow: auto;
+  border: 0;
+  border-radius: 0;
+  padding: 3.25rem 1rem 1.5rem;
+  background: #fffef8;
+  box-shadow: none;
+}
+
+.pct-stage .pct-diagram.is-zoom .pct-svg {
+  width: min(100%, 44rem);
+  max-height: none;
+  cursor: default;
+}
+
+.pct-stage .pct-diagram.is-zoom .pct-zoombtn {
+  position: fixed;
+  top: 0.75rem;
+  right: 1.25rem;
+  padding: 0.35rem 1.1rem;
+  background: var(--pct-dark);
+  color: #ffffff;
+  font-size: 0.95rem;
+}
+
+.pct-stage .pct-diagram.is-zoom .pct-caption {
+  display: block;
+}
+
+/* "Tryk her, når du vil tilbage" med en buet pil op til Luk. Vises kun i de forstørrede visninger. */
+.pct-backhint {
+  display: none;
+  position: absolute;
+  top: 1.4rem;
+  right: 5.3rem;
+  z-index: 3;
+  align-items: flex-end;
+  gap: 0.1rem;
+  color: var(--pct-dark);
+  font-family: var(--pct-hand);
+  font-size: 1.6rem;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.pct-backhint span {
+  margin-bottom: -0.35rem;
+  transform: rotate(-3deg);
+}
+
+.pct-backhint-arrow {
+  width: 5rem;
+  height: 3.5rem;
+  flex: none;
+  fill: none;
+  stroke: var(--pct-dark);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pct-stage .pct-diagram.is-zoom .pct-backhint,
+.pct-over .pct-backhint {
+  display: flex;
+}
+
+.pct-stage .pct-diagram.is-zoom .pct-backhint {
+  position: fixed;
+  top: 1.375rem;
+  right: 5.25rem;
+}
+
+.pct-stage .pct-diagram.is-zoom {
+  padding-top: 5.75rem;
+}
+
+.pct-over .pct-over-box {
+  padding-top: 5.25rem;
+}
+
+.pct-over .pct-over-body h2 {
+  padding-right: 0;
+}
+
+/* På smalle skærme er teksten og pilen mindre, så de kan være ved siden af Luk. */
+@media (max-width: 640px) {
+  .pct-backhint {
+    font-size: 1.15rem;
+  }
+
+  .pct-backhint-arrow {
+    width: 3.6rem;
+    height: 2.5rem;
+  }
+
+  .pct-stage .pct-diagram.is-zoom .pct-backhint,
+  .pct-over .pct-backhint {
+    top: 1.15rem;
+  }
+}
+
+@media (max-width: 899px) {
+  .pct-steps {
+    gap: 0.5rem 0.8rem;
+  }
+
+  .pct-phase-steps {
+    gap: 0.25rem;
+  }
+
+  .pct-stepbtn {
+    width: 1.85rem;
+    height: 1.85rem;
+    font-size: 1.05rem;
+  }
+
+  /* Mens der bygges scenarier, bliver diagrammet stående øverst på skærmen. */
+  .pct-stage.is-build .pct-diagram {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 0.25rem;
+    box-shadow: 0 8px 18px rgba(17, 24, 39, 0.14);
+  }
+
+  .pct-stage.is-build .pct-svg {
+    max-height: 44vh;
+  }
+
+  .pct-stage.is-build .pct-caption {
+    display: none;
+  }
+
+  .pct-sc-seq small {
+    display: none;
+  }
+
+  .pct-sc {
+    padding: 0.15rem 0.4rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .pct-stage {
+    display: grid;
+    /* Venstre kolonne er lige så bred, som diagrammet bliver, når hele dets højde skal være på skærmen. */
+    grid-template-columns: max(17.5rem, min(43%, calc((100vh - 8.25rem) * 0.562 + 1.1rem))) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(1.25rem, 2.5vw, 2rem);
+    row-gap: 1.25rem;
+    align-items: start;
+  }
+
+  /* Skemaet med byggeklodser står lige under byggeværktøjet, så den ekstra række er kun til smalle skærme. */
+  #pct-app .pct-narrow {
+    display: none;
+  }
+
+  /* Fotoet på Velkommen får lidt mere plads end diagrammet. */
+  .pct-stage.is-photo {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+
+  .pct-stage.is-wide {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pct-figure {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    position: sticky;
+    top: 0.75rem;
+  }
+
+  .pct-figure-img {
+    max-height: calc(100vh - 7.5rem);
+    object-fit: contain;
+  }
+
+  .pct-nav {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .pct-diagram {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    position: sticky;
+    top: 0.75rem;
+  }
+
+  .pct-a {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .pct-b {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .pct-svg {
+    max-height: max(24rem, calc(100vh - 8.25rem));
+  }
+}
+
+.pct-kicker {
+  color: var(--pct-green);
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#pct-app h2 {
+  color: var(--pct-ink);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.2;
+  outline: none;
+}
+
+#pct-app h3 {
+  color: var(--pct-ink);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.pct-hand {
+  font-family: var(--pct-hand);
+  font-size: 1.2em;
+  letter-spacing: 0.02em;
+}
+
+.pct-muted {
+  color: var(--pct-muted);
+}
+
+.pct-small {
+  font-size: 0.88rem;
+}
+
+.pct-caption {
+  min-height: 1.2rem;
+  margin: 0.25rem 0 0;
+  color: var(--pct-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.pct-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+  border: 1px solid var(--pct-line);
+  border-radius: 0.65rem;
+  padding: 1rem 1.1rem;
+  background: #f8faf7;
+}
+
+.pct-card > * {
+  margin: 0;
+}
+
+.pct-story {
+  background: #fffbeb;
+  border-color: rgba(217, 119, 6, 0.35);
+}
+
+/* Pointen: en lille knap, der folder forklaringen ud oven på siden. */
+.pct-point-line {
+  margin: 0;
+}
+
+.pct-status {
+  font-weight: 600;
+}
+
+.pct-fb {
+  min-height: 0;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+.pct-fb:empty {
+  display: none;
+}
+
+.pct-fb.is-ok,
+.pct-fb.is-no,
+.pct-fb.is-info {
+  padding: 0.6rem 0.9rem;
+}
+
+.pct-fb.is-ok {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.pct-fb.is-no {
+  background: #fef3c7;
+  color: #78350f;
+}
+
+.pct-fb.is-info {
+  background: #e0f2fe;
+  color: #0c4a6e;
+}
+
+@media (max-width: 899px) {
+  .pct-fb.pct-fb-float:not(:empty) {
+    position: fixed;
+    right: 0.75rem;
+    bottom: calc(5.25rem + env(safe-area-inset-bottom));
+    left: 0.75rem;
+    z-index: 60;
+    box-shadow: 0 10px 30px rgba(17, 24, 39, 0.25);
+  }
+}
+
+/* ---------- knapper ---------- */
+.pct-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.pct-btn {
+  min-height: 2.6rem;
+  border: 2px solid var(--pct-dark);
+  border-radius: 0.55rem;
+  padding: 0.45rem 1rem;
+  background: var(--pct-dark);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pct-btn:hover {
+  background: var(--pct-green);
+  border-color: var(--pct-green);
+}
+
+.pct-btn-ghost {
+  border-color: var(--pct-line);
+  background: #ffffff;
+  color: var(--pct-dark);
+  font-weight: 600;
+}
+
+.pct-btn-ghost:hover {
+  border-color: var(--pct-green);
+  background: #eef6ec;
+}
+
+.pct-btn[aria-pressed='true'] {
+  border-color: var(--pct-green);
+  background: #eef6ec;
+  color: var(--pct-dark);
+}
+
+.pct-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+#pct-app button:focus-visible,
+#pct-app summary:focus-visible,
+#pct-app input:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* Videre og Tilbage klæber til bunden af skærmen, så man ikke skal scrolle efter dem.
+   Når teksten er kort, ligger de lige under den. */
+.pct-nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 25;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 1px solid var(--pct-line);
+  padding: 0.75rem 0 calc(0.75rem + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 -10px 18px -14px rgba(17, 24, 39, 0.35);
+}
+
+/* På smalle skærme ligger sitets egen bjælke (Menu, Book en snak) i bunden. */
+@media (max-width: 767px) {
+  .pct-nav {
+    bottom: calc(4.1rem + env(safe-area-inset-bottom));
+    padding-bottom: 0.75rem;
+  }
+}
+
+/* ---------- byggeværktøjet ---------- */
+.pct-build {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.45rem;
+  border: 2px solid var(--c);
+  border-radius: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  background: #ffffff;
+}
+
+.pct-build > * {
+  margin: 0;
+}
+
+.pct-build-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  font-weight: 700;
+}
+
+.pct-swatch {
+  width: 1.6rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--c);
+}
+
+.pct-choices {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.pct-build-foot {
+  justify-content: space-between;
+}
+
+.pct-build-foot .pct-btn {
+  min-height: 2.1rem;
+  padding: 0.2rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+.pct-tools .pct-btn {
+  min-height: 2.1rem;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.pct-choice {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  min-height: 2.2rem;
+  border: 2px solid var(--pct-line);
+  border-radius: 0.6rem;
+  padding: 0.15rem 0.7rem;
+  background: #ffffff;
+  color: var(--pct-ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pct-choice:hover {
+  border-color: var(--c);
+  background: #fafafa;
+}
+
+.pct-choice-num {
+  flex: none;
+  min-width: 1.6rem;
+  color: #0284c7;
+  font-family: var(--pct-hand);
+  font-size: 1.4rem;
+  line-height: 1;
+  text-align: center;
+}
+
+.pct-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.pct-strip .pct-chip {
+  min-width: 1.9rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.pct-done {
+  display: grid;
+  gap: 0.5rem;
+  border: 2px solid var(--pct-green);
+  border-radius: 0.75rem;
+  padding: 0.9rem 1rem;
+  background: #eef6ec;
+}
+
+.pct-done > * {
+  margin: 0;
+}
+
+.pct-sclist {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pct-sc {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  border: 1px solid var(--pct-line);
+  border-left: 6px solid var(--c);
+  border-radius: 0.5rem;
+  padding: 0.3rem 0.5rem;
+  background: #ffffff;
+}
+
+.pct-sc.is-off {
+  border-left-color: #d1d5db;
+  background: #f9fafb;
+}
+
+.pct-sc.is-off .pct-sc-seq {
+  color: #9ca3af;
+}
+
+.pct-sc.is-solo {
+  box-shadow: 0 0 0 2px var(--c);
+}
+
+.pct-sc-dot {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 3px solid var(--c);
+  border-radius: 999px;
+  padding: 0;
+  background: var(--c);
+  cursor: pointer;
+}
+
+.pct-sc-dot[aria-pressed='false'] {
+  background: #ffffff;
+}
+
+.pct-sc-dot.is-static {
+  cursor: default;
+}
+
+.pct-sc-seq {
+  display: flex;
+  flex: 1;
+  gap: 0.6rem;
+  align-items: center;
+  min-width: 0;
+  border: 0;
+  padding: 0.15rem 0.25rem;
+  background: transparent;
+  color: var(--pct-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pct-sc-seq.is-static {
+  cursor: default;
+}
+
+.pct-sc-seq small {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--pct-muted);
+  font-size: 0.8rem;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pct-sc-seq .pct-hand {
+  white-space: nowrap;
+}
+
+.pct-sc-no {
+  flex: none;
+  min-width: 1.35rem;
+  border-radius: 999px;
+  background: var(--c);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.35rem;
+  text-align: center;
+}
+
+.pct-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.45rem;
+}
+
+.pct-stack > * {
+  margin: 0;
+}
+
+.pct-sc.is-new {
+  position: relative;
+  overflow: hidden;
+  animation: pct-land 0.75s ease-out;
+}
+
+.pct-sc.is-new::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, var(--c) 50%, transparent 70%);
+  opacity: 0.35;
+  transform: translateX(-100%);
+  animation: pct-shine 0.9s ease-out 0.3s;
+  pointer-events: none;
+}
+
+@keyframes pct-land {
+  0% {
+    opacity: 0;
+    transform: translateY(3rem) scale(1.05);
+    box-shadow: 0 0 0 0 var(--c);
+  }
+
+  55% {
+    opacity: 1;
+    transform: translateY(0) scale(1.02);
+    box-shadow: 0 0 0 5px var(--c);
+  }
+
+  100% {
+    transform: none;
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes pct-shine {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes pct-pulse {
+  0% {
+    stroke-width: 4.5;
+  }
+
+  40% {
+    stroke-width: 11;
+  }
+
+  100% {
+    stroke-width: 4.5;
+  }
+}
+
+.pct-scline.is-fresh path {
+  animation: pct-pulse 0.85s ease-out 0.35s;
+}
+
+.pct-choice-text {
+  line-height: 1.35;
+}
+
+.pct-choice-text small {
+  color: var(--pct-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.pct-terms {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+  font-size: 0.95rem;
+}
+
+.pct-sc-del {
+  flex: none;
+  border: 0;
+  padding: 0.3rem 0.4rem;
+  background: transparent;
+  color: var(--pct-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.pct-check {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.pct-check input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--pct-dark);
+}
+
+/* ---------- skemaer ---------- */
+.pct-tablewrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.pct-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.pct-table th,
+.pct-table td {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0.45rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.pct-table thead th {
+  border-bottom: 2px solid #0284c7;
+  color: #0369a1;
+  font-family: var(--pct-hand);
+  font-size: 1.15rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.pct-table tbody th {
+  color: var(--pct-ink);
+  font-weight: 700;
+}
+
+.pct-table tbody th small {
+  display: block;
+  color: var(--pct-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.pct-table-risk,
+.pct-table-tc {
+  font-size: 0.88rem;
+}
+
+.pct-stack-l {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .pct-table-stack thead {
+    display: none;
+  }
+
+  .pct-table-stack tr {
+    display: block;
+    margin-bottom: 0.6rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.7rem;
+  }
+
+  .pct-table-stack th,
+  .pct-table-stack td {
+    display: block;
+    border: 0;
+    padding: 0.15rem 0;
+  }
+
+  .pct-table-stack td::before {
+    content: attr(data-l) ': ';
+    font-weight: 700;
+  }
+
+  .pct-stack-l {
+    display: inline;
+  }
+}
+
+.pct-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.pct-chip {
+  position: relative;
+  display: inline-block;
+  min-width: 2.2rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 0.4rem;
+  padding: 0 0.4rem;
+  background: #ffffff;
+  color: var(--pct-ink);
+  font-family: var(--pct-hand);
+  font-size: 1.2rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.pct-chip.is-done {
+  border-color: var(--c);
+  color: #6b7280;
+  background-image: linear-gradient(to bottom right, transparent calc(50% - 1.5px), var(--c) calc(50% - 1.5px), var(--c) calc(50% + 1.5px), transparent calc(50% + 1.5px));
+}
+
+.pct-chip.is-miss {
+  border-style: dashed;
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+.pct-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  max-width: 11.5rem;
+}
+
+.pct-pickbtn {
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 0.4rem;
+  padding: 0;
+  background: #ffffff;
+  color: var(--pct-ink);
+  font-family: var(--pct-hand);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pct-pickbtn[aria-pressed='true'] {
+  border-color: #0284c7;
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.pct-risk {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.05rem 0.6rem;
+  font-weight: 800;
+}
+
+.pct-risk-high {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.pct-risk-low {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.pct-details {
+  border: 1px solid var(--pct-line);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.8rem;
+  background: #ffffff;
+}
+
+.pct-details summary {
+  color: var(--pct-dark);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pct-details p {
+  margin: 0.5rem 0 0.2rem;
+  font-style: italic;
+}
+
+.pct-level {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--pct-line);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.8rem;
+}
+
+.pct-seg {
+  display: inline-flex;
+  border: 2px solid var(--pct-dark);
+  border-radius: 0.55rem;
+  overflow: hidden;
+}
+
+.pct-segbtn {
+  min-height: 2.3rem;
+  border: 0;
+  padding: 0.3rem 0.9rem;
+  background: #ffffff;
+  color: var(--pct-dark);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pct-segbtn[aria-pressed='true'] {
+  background: var(--pct-dark);
+  color: #ffffff;
+}
+
+.pct-source {
+  max-width: 52rem;
+  margin-top: 1.5rem;
+  color: var(--pct-muted);
+  font-size: 0.76rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* ---------- diagrammet ---------- */
+.pct-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.pct-line {
+  fill: none;
+  stroke: #111827;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pct-dotted {
+  fill: none;
+  stroke: #6b7280;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 5;
+}
+
+.pct-act {
+  fill: #ffffff;
+  stroke: #374151;
+  stroke-width: 1.6;
+}
+
+.pct-data {
+  fill: #e5e7eb;
+  stroke: #4b5563;
+  stroke-width: 1.4;
+}
+
+.pct-term {
+  fill: #374151;
+  stroke: #111827;
+  stroke-width: 1.5;
+}
+
+.pct-dec {
+  fill: #ffffff;
+  stroke: #374151;
+  stroke-width: 2;
+}
+
+.pct-blob {
+  fill: #fde047;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.pct-decg.on .pct-blob {
+  opacity: 0.75;
+}
+
+.pct-decg.on .pct-dec {
+  fill: #fcd34d;
+  stroke: #92400e;
+}
+
+.pct-letter {
+  fill: #dc2626;
+  stroke: #fcd34d;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-family: var(--pct-hand);
+  font-size: 34px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.pct-letter.on {
+  opacity: 1;
+}
+
+.pct-num {
+  fill: #0284c7;
+  stroke: #fffef8;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-family: var(--pct-hand);
+  font-size: 30px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.pct-num.on {
+  opacity: 1;
+}
+
+.pct-t {
+  fill: #111827;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.pct-t-term {
+  fill: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pct-t-q {
+  fill: #374151;
+  font-weight: 600;
+}
+
+.pct-t-ex {
+  fill: #6b7280;
+  font-style: italic;
+}
+
+.pct-simple {
+  display: none;
+}
+
+.pct-svg.is-simple .pct-simple {
+  display: inline;
+}
+
+.pct-svg.is-simple .pct-full {
+  display: none;
+}
+
+.pct-fade {
+  transition: opacity 0.9s ease;
+}
+
+.pct-svg.is-simple .pct-fade {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pct-svg.is-simple.is-ghost .pct-fade {
+  opacity: 0.2;
+}
+
+.pct-svg.is-blur .pct-blurable {
+  filter: url(#pct-blur);
+}
+
+.pct-el {
+  pointer-events: none;
+}
+
+.pct-svg.pick-el .pct-el {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.pct-svg.pick-el .pct-el:hover {
+  stroke: #0284c7;
+  stroke-width: 3;
+}
+
+.pct-el:focus-visible,
+.pct-hit:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+.pct-hit {
+  display: none;
+  fill: none;
+  stroke: transparent;
+  stroke-width: 28;
+  cursor: pointer;
+}
+
+.pct-svg.pick-paths .pct-hit {
+  display: inline;
+  pointer-events: stroke;
+}
+
+.pct-svg.pick-paths .pct-hit:hover {
+  stroke: rgba(2, 132, 199, 0.18);
+}
+
+.pct-scen {
+  pointer-events: none;
+}
+
+.pct-scline path {
+  fill: none;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.82;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pct-sc.is-new,
+  .pct-sc.is-new::after,
+  .pct-scline.is-fresh path {
+    animation: none;
+  }
+
+  .pct-fade,
+  .pct-blob,
+  .pct-letter,
+  .pct-num {
+    transition: none;
+  }
+}
+
+
+/* ---------- version 3: klikbare klodser, startvalg, vurdering ---------- */
+button.pct-chip {
+  cursor: pointer;
+}
+
+.pct-chip.is-avail {
+  border-width: 2px;
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.22);
+  color: var(--pct-ink);
+}
+
+.pct-chip.is-avail:hover {
+  background-color: #e0f2fe;
+}
+
+.pct-chip.is-avail.is-done {
+  color: #6b7280;
+}
+
+.pct-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pct-tech-item {
+  display: grid;
+  border: 2px solid var(--pct-line);
+  border-radius: 0.55rem;
+  padding: 0.4rem 0.8rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.pct-tech-item.is-on {
+  border-color: var(--pct-dark);
+  background: #eef6ec;
+  color: var(--pct-dark);
+}
+
+.pct-tech-item[aria-disabled='true'] {
+  border-style: dashed;
+  background: #f3f4f6;
+  color: #9ca3af;
+}
+
+.pct-tech-item small {
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.pct-stepbtn.is-skip {
+  border-style: dashed;
+  opacity: 0.45;
+}
+
+/* ---------- trin 4: valg af level ---------- */
+.pct-levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
+}
+
+.pct-levelcard {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  border: 2px solid var(--pct-line);
+  border-radius: 0.75rem;
+  padding: 0.9rem 1rem;
+  background: #ffffff;
+  color: var(--pct-ink);
+  font: inherit;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pct-levelcard:hover {
+  border-color: var(--pct-green);
+  background: #f8faf7;
+}
+
+.pct-levelcard[aria-pressed='true'] {
+  border-color: var(--pct-dark);
+  background: #eef6ec;
+  box-shadow: 0 0 0 2px var(--pct-dark);
+}
+
+.pct-levelcard strong {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.pct-levelcard-blocks {
+  color: #0369a1;
+  font-family: var(--pct-hand);
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.pct-levelcard small {
+  color: var(--pct-muted);
+  font-size: 0.85rem;
+}
+
+.pct-card-good {
+  border-color: #16a34a;
+  background: #dcfce7;
+}
+
+.pct-card-ok {
+  border-color: #d97706;
+  background: #fef3c7;
+}
+
+.pct-card-bad {
+  border-color: #dc2626;
+  background: #fee2e2;
+}
+
+.pct-risk {
+  min-width: 2.2rem;
+  text-align: center;
+}
+
+
+/* ---------- intro: forklaringer i diagrammet ---------- */
+.pct-calls {
+  display: none;
+  pointer-events: none;
+}
+
+.pct-svg.is-terms .pct-calls {
+  display: inline;
+}
+
+.pct-call-frame {
+  fill: none;
+  stroke: #3a7d2b;
+  stroke-width: 2.5;
+  stroke-dasharray: 10 8;
+  stroke-linecap: round;
+}
+
+.pct-call-line {
+  fill: none;
+  stroke: #28571e;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.pct-call {
+  fill: #28571e;
+  stroke: #fffef8;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-family: var(--pct-hand);
+  font-size: 27px;
+}
+
+.pct-call-sub {
+  font-size: 17px;
+}
+
+#pct-app .pct-terms {
+  gap: 0.55rem;
+  font-size: 1rem;
+}
+
+/* ---------- intro: casen i tre tegninger ---------- */
+.pct-case {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.25rem 0;
+}
+
+.pct-case-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  text-align: center;
+}
+
+.pct-case-item img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 8.5rem;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.pct-case-item figcaption {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.15rem;
+  line-height: 1.15;
+}
+
+.pct-case-item strong {
+  color: var(--pct-dark);
+  font-family: var(--pct-hand);
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+.pct-case-item figcaption span {
+  color: var(--pct-muted);
+  font-size: 0.82rem;
+}
+
+.pct-case-arrow {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.2rem 0;
+  /* Teksten står til højre for pilen, men pilen står midt under tegningen. */
+  transform: translateX(calc(50% - 0.75rem));
+}
+
+.pct-case-arrowsvg {
+  width: 1.5rem;
+  height: 2.4rem;
+  flex: none;
+}
+
+.pct-case-arrow span {
+  color: var(--pct-green);
+  font-family: var(--pct-hand);
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  /* Alle tre tegninger skal kunne være i skærmens højde. */
+  .pct-case-item img {
+    height: clamp(5.5rem, calc((100vh - 21rem) / 3), 11rem);
+  }
+}
+
+/* ---------- intro: gennemgangens opbygning ---------- */
+.pct-plan {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: pct-plan;
+}
+
+.pct-plan li {
+  display: grid;
+  gap: 0.2rem;
+  align-content: start;
+  border: 1px solid var(--pct-line);
+  border-radius: 0.65rem;
+  padding: 0.75rem 0.9rem;
+  background: #f8faf7;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  counter-increment: pct-plan;
+}
+
+.pct-plan strong {
+  color: var(--pct-ink);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.pct-plan strong::before {
+  content: counter(pct-plan) '. ';
+  color: var(--pct-green);
+}
+
+.pct-plan small {
+  color: var(--pct-green);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- uddybning: folder sig ud oven på siden ---------- */
+.pct-has-more {
+  position: relative;
+}
+
+.pct-more-btn {
+  border: 1px solid var(--pct-line);
+  border-radius: 999px;
+  padding: 0 0.6rem;
+  background: #eef6ec;
+  color: var(--pct-dark);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pct-more-btn::before {
+  content: '+ ';
+}
+
+.pct-more-body {
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.3rem);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  border: 1px solid var(--pct-line);
+  border-radius: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(17, 24, 39, 0.18);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+/* Bro mellem knap og boks, så boksen ikke lukker, når musen flyttes ned i den. */
+.pct-more-body::before {
+  content: '';
+  position: absolute;
+  top: -0.9rem;
+  right: 0;
+  left: 0;
+  height: 0.9rem;
+}
+
+.pct-more.is-open .pct-more-body {
+  display: block;
+}
+
+@media (hover: hover) {
+  .pct-more:hover .pct-more-body {
+    display: block;
+  }
+}
+
+/* ---------- testscenariet, der bygges: én linje, der folder sig ud ---------- */
+.pct-sc-cur {
+  display: block;
+  border-color: var(--c);
+}
+
+.pct-sc-line {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.pct-fold-body {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.pct-fold-in {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pct-fold .pct-build {
+  border: 0;
+  border-radius: 0;
+  padding: 0.4rem 0.25rem 0.3rem;
+  background: transparent;
+}
+
+.pct-fold-caret {
+  display: none;
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: 0 0.35rem 0.2rem auto;
+  border-right: 2px solid var(--pct-muted);
+  border-bottom: 2px solid var(--pct-muted);
+  transform: rotate(45deg);
+}
+
+/* Med mus på en bred skærm er linjen foldet sammen, til musen er over den.
+   Uden mus og på smalle skærme er den altid foldet ud. */
+@media (hover: hover) and (min-width: 900px) {
+  .pct-fold-caret {
+    display: block;
+  }
+
+  .pct-fold-body {
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.2s ease;
+  }
+
+  .pct-fold:hover .pct-fold-body,
+  .pct-fold.is-open .pct-fold-body,
+  .pct-fold:has(:focus-visible) .pct-fold-body {
+    grid-template-rows: 1fr;
+  }
+
+  .pct-fold:hover .pct-fold-body {
+    transition-delay: 0.1s;
+  }
+
+  .pct-fold:hover .pct-fold-caret,
+  .pct-fold.is-open .pct-fold-caret {
+    margin-bottom: -0.2rem;
+    transform: rotate(225deg);
+  }
+
+  /* Et færdigt testscenarie viser hele sin forklaring, når musen er over det. */
+  .pct-sc:hover .pct-sc-seq small {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pct-fold-body {
+    transition: none;
+  }
+}
+
+/* ---------- testcasen: lille på siden, stor når den åbnes ---------- */
+.pct-tc-mini {
+  border: 1px solid var(--pct-line);
+  border-radius: 0.6rem;
+  cursor: zoom-in;
+}
+
+.pct-tc-mini:hover {
+  border-color: var(--pct-green);
+}
+
+.pct-tc-mini:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+@media (min-width: 641px) {
+  .pct-tc-mini .pct-table {
+    font-size: 0.74rem;
+    line-height: 1.35;
+  }
+
+  .pct-tc-mini .pct-table th,
+  .pct-tc-mini .pct-table td {
+    padding: 0.25rem 0.4rem;
+  }
+
+  .pct-tc-mini .pct-table thead th {
+    font-size: 0.95rem;
+  }
+
+  .pct-tc-mini .pct-table tbody th small {
+    font-size: 0.65rem;
+  }
+}
+
+.pct-over {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow: auto;
+  padding: clamp(0.75rem, 3vw, 2.5rem);
+  background: rgba(17, 24, 39, 0.55);
+}
+
+.pct-over-box {
+  position: relative;
+  max-width: 72rem;
+  margin: 0 auto;
+  border-radius: 0.9rem;
+  padding: 1.25rem clamp(1rem, 2.5vw, 2rem) 1.5rem;
+  background: #ffffff;
+  box-shadow: 0 24px 60px rgba(17, 24, 39, 0.35);
+}
+
+.pct-over-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.pct-over-body > * {
+  margin: 0;
+}
+
+.pct-over-body h2 {
+  padding-right: 5rem;
+}
+
+.pct-over .pct-table {
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.pct-over .pct-table th,
+.pct-over .pct-table td {
+  padding: 0.7rem 0.8rem;
+}
+
+.pct-over-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 1rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.35rem 1.1rem;
+  background: var(--pct-dark);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Start helt forfra står diskret mellem Tilbage og Videre. */
+.pct-nav [data-k="restart"] {
+  border-color: transparent;
+  color: var(--pct-muted);
+  font-size: 0.9rem;
+  text-decoration: underline;
+}
+
+/* Ordene i diagrammet er overstreget med gult, så de står tydeligt frem. */
+.pct-call-mark {
+  fill: #fde047;
+  stroke: #facc15;
+  stroke-width: 1;
+}
+
+.pct-call-main {
+  fill: #111827;
+  stroke: none;
+}
+
+/* ---------- gul fremhævning af det, brugeren skal gøre ---------- */
+#pct-app mark.pct-do {
+  border-radius: 0.2rem;
+  padding: 0.05em 0.2em;
+  background: linear-gradient(transparent 12%, #fde047 12%, #fde047 92%, transparent 92%);
+  color: inherit;
+  font-weight: 600;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ---------- opbygningssiden: alle bokse ses grå fra start og tændes én ad gangen ---------- */
+.pct-plan li {
+  animation: pct-card-on 0.45s ease-out backwards;
+}
+
+.pct-plan li:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.pct-plan li:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.pct-plan li:nth-child(3) {
+  animation-delay: 0.7s;
+}
+
+.pct-plan li:nth-child(4) {
+  animation-delay: 1s;
+}
+
+@keyframes pct-card-on {
+  0% {
+    border-color: #e5e7eb;
+    background: #f3f4f6;
+    opacity: 0.45;
+    filter: grayscale(1);
+  }
+
+  55% {
+    box-shadow: 0 0 0 4px rgba(58, 125, 43, 0.28);
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pct-plan li {
+    animation: none;
+  }
+}
+
+/* ---------- risikoskemaet: streger om alle celler ---------- */
+@media (min-width: 641px) {
+  .pct-table-risk th,
+  .pct-table-risk td {
+    border: 1px solid #9ca3af;
+  }
+
+  .pct-table-risk thead th {
+    border-bottom: 2px solid #0284c7;
+    background: #f0f9ff;
+  }
+}
+
+/* Lodret streg mellem Forbered og Vælg level, som stregerne om de to levels. */
+.pct-phase-pick {
+  border-left: 2px solid var(--pct-line);
+  padding-left: 0.55rem;
+}
+
+/* Faserne har ingen numre, så de ikke forveksles med trinnumrene. */
+.pct-plan strong::before {
+  content: none;
+}
+
+/* En lille pil mellem faseboksene. Den kommer frem sammen med boksen. */
+@media (min-width: 900px) {
+  .pct-plan {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.4rem;
+  }
+
+  .pct-plan li {
+    position: relative;
+  }
+
+  .pct-plan li + li::before {
+    content: '\2192';
+    position: absolute;
+    top: 50%;
+    left: -2.15rem;
+    color: var(--pct-dark);
+    font-size: 2rem;
+    font-weight: 900;
+    -webkit-text-stroke: 1.5px var(--pct-dark);
+    line-height: 1;
+    transform: translateY(-50%);
+  }
+}
+
+/* ---------- trin 5a: flueben og kryds i skemaet, luft før spørgsmålet ---------- */
+.pct-mark {
+  display: inline-block;
+  margin-left: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 900;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.pct-mark-ok {
+  color: #16a34a;
+}
+
+.pct-mark-no {
+  color: #dc2626;
+}
+
+button.pct-answer-wrong,
+button.pct-answer-wrong:hover,
+button.pct-answer-wrong[aria-pressed='true'] {
+  color: #a11632;
+}
+
+.pct-pickbtn.pct-answer-wrong[aria-pressed='true'] {
+  background: #e0f2fe;
+}
+
+#pct-app .pct-gap {
+  margin-top: 1.25rem;
+}
+
+/* ---------- trin 8: opskriften som et lille dokument på papir ---------- */
+.pct-doc {
+  position: relative;
+  max-width: 50rem;
+  margin: 0.25rem auto 0;
+  border: 1px solid #e6dcc3;
+  border-radius: 0.35rem;
+  padding: 1.6rem clamp(1.1rem, 3vw, 2.4rem) 1.5rem;
+  background:
+    radial-gradient(ellipse at top left, rgba(255, 255, 255, 0.9), transparent 60%),
+    linear-gradient(180deg, #fffcf3 0%, #fbf5e4 100%);
+  box-shadow:
+    0 2px 4px rgba(120, 95, 40, 0.08),
+    0 14px 30px -12px rgba(120, 95, 40, 0.35);
+  color: var(--pct-ink);
+}
+
+/* En tynd indre ramme, som på et diplom. */
+.pct-doc::before {
+  content: '';
+  position: absolute;
+  inset: 0.55rem;
+  border: 1.5px solid rgba(58, 125, 43, 0.28);
+  border-radius: 0.2rem;
+  pointer-events: none;
+}
+
+/* Et foldet hjørne nederst til højre. */
+.pct-doc::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-top-left-radius: 0.3rem;
+  background: linear-gradient(135deg, #efe4c8 0%, #e2d4b0 48%, #ffffff 50%);
+  box-shadow: -2px -2px 4px rgba(120, 95, 40, 0.12);
+}
+
+.pct-doc[role="button"] {
+  cursor: zoom-in;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pct-doc[role="button"]:hover,
+.pct-doc[role="button"]:focus-visible {
+  transform: translateY(-2px);
+  box-shadow:
+    0 2px 4px rgba(120, 95, 40, 0.08),
+    0 20px 36px -12px rgba(120, 95, 40, 0.45);
+}
+
+.pct-doc[role="button"]:focus-visible {
+  outline: 3px solid #fde047;
+  outline-offset: 3px;
+}
+
+#pct-app .pct-doc-kicker {
+  margin: 0;
+  color: var(--pct-green);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+#pct-app .pct-doc-title {
+  width: fit-content;
+  margin: 0.1rem auto 1.1rem;
+  padding: 0 0.4rem;
+  background: linear-gradient(transparent 58%, #fde047 58%, #fde047 90%, transparent 90%);
+  color: var(--pct-ink);
+  font-family: var(--pct-hand);
+  font-size: clamp(1.8rem, 3.4vw, 2.3rem);
+  font-weight: 400;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.pct-doc-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pct-doc-list li {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: start;
+  padding: 0.55rem 0;
+}
+
+.pct-doc-list li + li {
+  border-top: 1px dashed rgba(120, 95, 40, 0.25);
+}
+
+.pct-doc-no {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 2px solid var(--pct-dark);
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--pct-dark);
+  font-family: var(--pct-hand);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.pct-doc-list strong {
+  display: block;
+  color: var(--pct-dark);
+  font-family: var(--pct-hand);
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.pct-doc-list li span:not(.pct-doc-no) {
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.pct-doc-zoom {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  border: 1px solid var(--pct-line);
+  border-radius: 999px;
+  padding: 0.1rem 0.65rem;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--pct-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* Stort format: større skrift, logo og en knap til udskrift. */
+.pct-doc.is-big {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: 2.2rem clamp(1.2rem, 4vw, 3.2rem) 1.6rem;
+}
+
+.pct-doc.is-big .pct-doc-list li span:not(.pct-doc-no) {
+  font-size: 1.05rem;
+}
+
+.pct-doc.is-big .pct-doc-list strong {
+  font-size: 1.45rem;
+}
+
+.pct-doc-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 1.1rem;
+  border-top: 1.5px solid rgba(58, 125, 43, 0.28);
+  padding-top: 1rem;
+}
+
+.pct-doc-logo {
+  display: block;
+  width: auto;
+  height: 1.9rem;
+}
+
+.pct-doc-url {
+  color: var(--pct-muted);
+  font-size: 0.85rem;
+}
+
+#pct-app .pct-doc-print {
+  margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  .pct-doc-zoom {
+    display: none;
+  }
+
+  .pct-doc-list li {
+    grid-template-columns: 1.9rem minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .pct-doc-no {
+    width: 1.9rem;
+    height: 1.9rem;
+    font-size: 1.15rem;
+  }
+}
+
+/* Udskriften: kun opskriften, uden skygge. */
+.pct-printpage .pct-doc {
+  max-width: none;
+  box-shadow: none;
+}
+
+@media print {
+  .pct-doc,
+  .pct-doc * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .pct-printpage .pct-doc-logo {
+    width: auto !important;
+    height: 1.9rem !important;
+  }
+
+  .pct-doc-list li {
+    break-inside: avoid;
+  }
+}
+
+/* ==========================================================================
+   Gennemgangen i fire dele (v1.08)
+   ========================================================================== */
+
+/* Vejen tilbage til oversigten på sidste side. */
+.pct-nextpart {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  align-items: center;
+  border-top: 1px dashed var(--pct-line);
+  padding-top: 0.9rem;
+}
+
+.pct-nextpart p {
+  margin: 0;
+}
+
+#pct-app a.pct-btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* Opbygningssiden: lige så mange kolonner som faser. */
+@media (min-width: 900px) {
+  #pct-app .pct-plan {
+    grid-template-columns: repeat(var(--pct-cols, 4), minmax(0, 1fr));
+  }
+}
+
+/* ---------- dækning ---------- */
+.pct-cover {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, auto) minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+  border: 1px solid #93c5fd;
+  border-radius: 0.65rem;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.pct-cover dt,
+.pct-cover dd {
+  margin: 0;
+  padding: 0.5rem 0.8rem;
+  border-top: 1px solid #dbeafe;
+}
+
+.pct-cover dt:first-of-type,
+.pct-cover dt:first-of-type + dd {
+  border-top: 0;
+}
+
+.pct-cover dt {
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-weight: 800;
+}
+
+@media (max-width: 640px) {
+  .pct-cover {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pct-cover dd {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .pct-cover dt {
+    background: transparent;
+  }
+}
+
+.pct-meter {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.pct-meter-bar {
+  display: block;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+.pct-meter-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #0284c7;
+  transition: width 0.45s ease-out;
+}
+
+.pct-meter.is-full .pct-meter-bar > span {
+  background: #16a34a;
+}
+
+.pct-meter-text {
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pct-meter-bar > span {
+    transition: none;
+  }
+}
+
+/* Eksempler på testscenarier, der kan slås til og fra. */
+.pct-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pct-demo-btn {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  min-height: 2.4rem;
+  border: 2px solid var(--pct-line);
+  border-radius: 0.55rem;
+  padding: 0.3rem 0.75rem;
+  background: #ffffff;
+  color: var(--pct-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.pct-demo-btn .pct-hand {
+  font-size: 1.15rem;
+}
+
+.pct-demo-btn small {
+  color: var(--pct-muted);
+  font-size: 0.75rem;
+}
+
+.pct-demo-dot {
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 2px solid var(--c);
+  border-radius: 999px;
+}
+
+.pct-demo-btn[aria-pressed='true'] {
+  border-color: var(--c);
+  background: #f8faf7;
+}
+
+.pct-demo-btn[aria-pressed='true'] .pct-demo-dot {
+  background: var(--c);
+}
+
+/* Infoboks i teksten. */
+.pct-info {
+  display: grid;
+  gap: 0.45rem;
+  border-left: 4px solid #0284c7;
+  border-radius: 0.4rem;
+  padding: 0.7rem 0.9rem;
+  background: #f0f9ff;
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+.pct-info > * {
+  margin: 0;
+}
+
+.pct-info ul {
+  display: grid;
+  gap: 0.3rem;
+  padding-left: 1.1rem;
+}
+
+.pct-info-head {
+  color: #075985;
+  font-weight: 800;
+}
+
+/* ---------- risikoanalysen ---------- */
+.pct-areas {
+  display: none;
+}
+
+.pct-svg.is-areas .pct-areas {
+  display: inline;
+}
+
+.pct-area {
+  fill: rgba(2, 132, 199, 0.06);
+  stroke: #0284c7;
+  stroke-width: 2;
+  stroke-dasharray: 8 6;
+  stroke-linejoin: round;
+}
+
+.pct-area-label {
+  fill: #0369a1;
+  stroke: #fffef8;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-family: var(--pct-hand);
+  font-size: 21px;
+}
+
+.pct-svg.is-risk .pct-area-high {
+  fill: rgba(220, 38, 38, 0.09);
+  stroke: #dc2626;
+}
+
+.pct-svg.is-risk .pct-area-mid {
+  fill: rgba(217, 119, 6, 0.09);
+  stroke: #d97706;
+}
+
+.pct-svg.is-risk .pct-area-low {
+  fill: rgba(22, 163, 74, 0.08);
+  stroke: #16a34a;
+}
+
+.pct-svg.is-risk .pct-area-label-high {
+  fill: #991b1b;
+}
+
+.pct-svg.is-risk .pct-area-label-mid {
+  fill: #92400e;
+}
+
+.pct-svg.is-risk .pct-area-label-low {
+  fill: #166534;
+}
+
+.pct-risk-mid {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+#pct-app .pct-arealist {
+  gap: 0.45rem;
+}
+
+.pct-quote {
+  font-style: italic;
+}
+
+/* Vurdering på skalaen 1-5. */
+.pct-scale .pct-level-name small {
+  display: block;
+  color: var(--pct-muted);
+  font-size: 0.8rem;
+}
+
+.pct-scale .pct-segbtn {
+  min-width: 2.4rem;
+  padding: 0.3rem 0.6rem;
+}
+
+.pct-segbtn.is-team {
+  box-shadow: inset 0 0 0 3px #0284c7;
+}
+
+.pct-team {
+  margin: -0.3rem 0 0.2rem;
+  padding-left: 0.2rem;
+  font-size: 0.9rem;
+}
+
+.pct-team .pct-mark {
+  margin: 0 0.2rem 0 0;
+  font-size: 1.05rem;
+}
+
+.pct-mark-near {
+  color: #d97706;
+}
+
+/* Risikomatrix 5 x 5. */
+.pct-matrixwrap {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: start;
+}
+
+.pct-matrix {
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-size: 0.85rem;
+}
+
+.pct-matrix caption {
+  margin-bottom: 0.3rem;
+  color: var(--pct-muted);
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.pct-matrix th {
+  width: 1.6rem;
+  color: var(--pct-muted);
+  font-weight: 700;
+  text-align: center;
+}
+
+.pct-matrix td {
+  width: 4.6rem;
+  height: 2.6rem;
+  border-radius: 0.3rem;
+  padding: 0.15rem;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.pct-matrix tfoot td {
+  height: auto;
+}
+
+.pct-mx-high {
+  background: #fee2e2;
+}
+
+.pct-mx-mid {
+  background: #fef3c7;
+}
+
+.pct-mx-low {
+  background: #dcfce7;
+}
+
+.pct-mx-tag {
+  display: inline-block;
+  border-radius: 0.3rem;
+  padding: 0.05rem 0.3rem;
+  background: #ffffff;
+  color: var(--pct-ink);
+  font-family: var(--pct-hand);
+  font-size: 0.95rem;
+  line-height: 1.2;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.18);
+}
+
+@media (max-width: 480px) {
+  .pct-matrix td {
+    width: 3.4rem;
+  }
+
+  .pct-mx-tag {
+    font-size: 0.8rem;
+  }
+}
+
+/* Risikoregistret: tallene i smalle kolonner, begrundelserne under delens navn. */
+.pct-table-risk .pct-num-cell {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.pct-table-risk .pct-num-cell strong {
+  font-size: 1.1rem;
+}
+
+.pct-table-risk .pct-riskname {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--pct-muted);
+  font-size: 0.75rem;
+}
+
+.pct-table-risk th small.pct-why {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--pct-muted);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.pct-table-risk abbr {
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .pct-table-risk .pct-num-cell {
+    text-align: left;
+  }
+
+  .pct-table-risk .pct-riskname {
+    display: inline;
+    margin-left: 0.4rem;
+  }
+}
+
+/* Risikomatricen: lige brede kolonner. */
+.pct-matrix {
+  width: 100%;
+  max-width: 28rem;
+  table-layout: fixed;
+}
+
+.pct-matrix th {
+  width: 1.8rem;
+}
+
+.pct-matrix td {
+  width: auto;
+}
+
+.pct-mx-tag {
+  max-width: 100%;
+  font-size: 0.85rem;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+/* Dialogen Start helt forfra? */
+.pct-over.pct-confirm .pct-confirm-box {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 28rem;
+  margin-top: 18vh;
+  padding: 1.4rem 1.5rem 1.5rem;
+}
+
+.pct-confirm-box > * {
+  margin: 0;
+}
+
+.pct-confirm-box h2 {
+  color: var(--pct-ink);
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+/* Opskriften på siden viser kun overskrifterne; hele teksten står i stort format og i udskriften. */
+.pct-doc:not(.is-big) .pct-doc-list li span:not(.pct-doc-no) {
+  display: none;
+}
+
+.pct-doc:not(.is-big) .pct-doc-list li {
+  align-items: center;
+  padding: 0.3rem 0;
+}
+
+/* Ekstra forklaringer bag en knap: lister og skemaer inde i boksen. */
+.pct-more-body ul {
+  margin: 0.4rem 0;
+  padding-left: 1.1rem;
+}
+
+.pct-more-body .pct-tablewrap {
+  margin-top: 0.2rem;
+}
+
+/* Del 3: skalaen og mærket ved siden af hinanden; listen over delene med luft imellem. */
+.pct-scale-right {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.pct-scale-right .pct-mark {
+  margin: 0;
+  min-width: 1.2rem;
+}
+
+#pct-app .pct-arealist {
+  gap: 0.8rem;
+}
+
+#pct-app .pct-arealist small {
+  color: var(--pct-muted);
+}
+
+/* Risikomatricen som tegning med akser. */
+.pct-matrixsvg {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  height: auto;
+}
+
+.pct-mx-axis {
+  stroke: #111827;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.pct-mx-num {
+  fill: #4b5563;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pct-mx-axisname {
+  fill: #374151;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pct-mx-note {
+  fill: #ffffff;
+  stroke: rgba(17, 24, 39, 0.25);
+  stroke-width: 1;
+}
+
+.pct-mx-notetext {
+  fill: #111827;
+  font-family: var(--pct-hand);
+  font-size: 15px;
+}

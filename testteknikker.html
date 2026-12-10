@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="da" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <title>Testteknikker | Bjorstrup.dk</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Korte gennemgange, der lærer dig testteknikker, du kan bruge i dit arbejde som tester: ækvivalenspartitionering, grænseværdianalyse og procescyklustest (PCT).">
+  <link rel="canonical" href="https://bjorstrup.dk/testteknikker.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:site_name" content="Bjorstrup.dk">
+  <meta property="og:url" content="https://bjorstrup.dk/testteknikker.html">
+  <meta property="og:title" content="Testteknikker for testeren">
+  <meta property="og:description" content="Korte gennemgange, der lærer dig testteknikker, du kan bruge i dit arbejde som tester: ækvivalenspartitionering, grænseværdianalyse og procescyklustest (PCT).">
+  <meta property="og:image" content="https://bjorstrup.dk/images/og-bjorstrup.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="agenda-designer.css?v=20261123-headings">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="tailwind.css">
+  <style>
+    .course-choice-grid.tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tools-grid .course-choice-card { min-height: 13rem; }
+    .tools-grid .tools-card-later { grid-column: 1 / -1; min-height: 0; border-style: dashed; background: #f8faf7; box-shadow: none; }
+    .tools-group-title { max-width: 46rem; margin: 0 0 0.95rem; color: #111827; font-size: var(--site-section-heading-size); font-weight: var(--site-section-heading-weight); line-height: var(--site-section-heading-line-height); }
+    .tools-group-count { white-space: nowrap; }
+    .tools-group-lead { margin: 0 0 1rem; color: #4b5563; max-width: 46rem; }
+    .tools-grid .tools-card-later strong, .tools-grid .tools-card-later span { color: #6b7280; }
+    .pct-video-card { min-height: 0; margin: 1.25rem 0 1.5rem; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); align-items: center; gap: 1.25rem; background: #f3f8ef; }
+    .pct-video-card .pct-video-play { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #3a7d2b; color: #fff; }
+    .pct-video-thumbnail { position: relative; display: block; overflow: hidden; border-radius: 0.4rem; }
+    .pct-video-thumbnail img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+    .pct-video-thumbnail .pct-video-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3); }
+    .pct-video-play svg { width: 1.5rem; height: 1.5rem; }
+    .pct-video-card .pct-video-copy { display: grid; gap: 0.6rem; }
+    .pct-video-card:focus-visible { outline: 3px solid #28571e; outline-offset: 4px; }
+    @media (max-width: 760px) { .pct-video-card { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }
+    .tools-grid + .tools-group-title { margin-top: clamp(2.5rem, 5vw, 4rem); }
+    .tools-grid + .tools-grid { margin-top: 2rem; }
+    @media (max-width: 760px) { .course-choice-grid.tools-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body class="course-page bg-white text-gray-800 antialiased">
+  <nav class="site-navigation fixed z-50 pointer-events-none" aria-label="Prim&aelig;r navigation">
+    <div class="site-navigation-inner">
+      <div class="site-navigation-row">
+        <div class="desktop-side-menu bg-white/95 border border-gray-100 px-4 py-4 shadow-md pointer-events-auto">
+          <ul class="desktop-side-menu-list">
+            <li><a href="index.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Forside</a></li>
+            <li><a href="om-undervisningen.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Om undervisningen</a></li>
+            <li><a href="prisberegner.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Priser</a></li>
+            <li><a id="link-agendadesigner-desktop" href="vaelg-kursus.html" class="text-gray-800 hover:text-brand font-medium transition-colors">V&aelig;lg kursus</a></li>
+            <li><a href="testteknikker.html" class="text-brand font-bold transition-colors" aria-current="page">Testteknikker</a></li>
+            <li><a href="billeder.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Billeder</a></li>
+            <li><a href="videoer.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Videoer</a></li>
+            <li><a href="index.html#maalgruppe" class="text-gray-800 hover:text-brand font-medium transition-colors">M&aring;lgruppe</a></li>
+            <li><a href="mailto:Lars@bjorstrup.dk?subject=Book%20en%20uforpligtende%20snak" id="button-contact-desktop" class="nav-primary-cta" data-contact-open>Book en snak</a></li>
+            <li><a id="link-company-info-desktop" href="#kontakt" class="text-gray-800 hover:text-brand font-medium transition-colors">Firmaoplysninger</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="mobile-menu-panel hidden bg-white shadow-lg pointer-events-auto">
+    <ul class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+      <li><a href="index.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Forside</a></li>
+      <li><a href="om-undervisningen.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Om undervisningen</a></li>
+      <li><a href="prisberegner.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Priser</a></li>
+      <li><a id="link-agendadesigner-mobile" href="vaelg-kursus.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">V&aelig;lg kursus</a></li>
+      <li><a href="testteknikker.html" class="block px-3 py-2 text-brand bg-gray-50 font-bold" aria-current="page">Testteknikker</a></li>
+      <li><a href="billeder.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Billeder</a></li>
+      <li><a href="videoer.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Videoer</a></li>
+      <li><a href="index.html#maalgruppe" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">M&aring;lgruppe</a></li>
+      <li><a href="mailto:Lars@bjorstrup.dk?subject=Book%20en%20uforpligtende%20snak" id="button-contact-mobile" class="block w-full px-3 py-2 text-left hover:bg-gray-50 mobile-menu-primary" data-contact-open>Book en snak</a></li>
+      <li><a id="link-company-info-mobile" href="#kontakt" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Firmaoplysninger</a></li>
+    </ul>
+  </div>
+
+    <main>
+    <section id="testteknikker" class="course-choice-section" aria-labelledby="tools-title">
+      <div class="course-choice-inner">
+        <div class="course-choice-heading course-page-heading">
+          <p class="pricing-mini-kicker">Testteknikker</p>
+          <h1 id="tools-title">Testteknikker <span class="text-brand">for testeren</span></h1>
+          <p>Her lærer du testteknikker, du kan bruge i dit arbejde som tester. En testteknik hjælper dig med at finde relevante test og tilhørende testdata. Der skelnes mellem statisk test og dynamisk test. Statisk test, fx reviews, sker uden at systemet kører. Dynamisk test er, når vi tester imod det kørende system. Teknikkerne for dynamisk test inddeles i tre kategorier:</p>
+          <ul style="margin:0.5rem 0 1rem 1.25rem;list-style:disc;">
+            <li><strong>Black box</strong>: testen bygges ud fra, hvad systemet skal gøre, uden at kende koden. Det kan være en kravspecifikation, løsningsbeskrivelse eller user story med acceptkriterier. Vi kalder det også for specifikationsbaseret test.</li>
+            <li><strong>White box</strong>: testen bygges ud fra en struktur, typisk tegnet som et flowchart. Strukturen kan være kode, en forretningsarbejdsgang, scripts i driften eller anden struktur. Vi kalder det også for strukturbaseret test.</li>
+            <li><strong>Erfaringsbaserede teknikker</strong>: testen bygges ud fra testerens viden og erfaring. Et eksempel er udforskende test.</li>
+          </ul>
+          <p>Du kan øve dig på procescyklustest (PCT), som er en white box-teknik, og på ækvivalenspartitionering og grænseværdianalyse, som er black box-teknikker.</p>
+        </div>
+
+        <h2 class="tools-group-title"><span class="text-brand">Procescyklus&shy;test (PCT)</span> <span class="tools-group-count">i tre dele</span></h2>
+        <p class="tools-group-lead">PCT er en white box-teknik, som jeg især anbefaler til test af arbejdsgange i en applikation. Det kan fx være et forretningsflow eller et scenarie i et modul. Teknikken kan bruges, når forløbet kan tegnes som et flowchart. Teknikken gennemgås i tre korte dele nedenfor. Gennemgangene kører i din browser, og intet bliver sendt nogen steder hen.</p>
+        <p class="tools-group-lead">Lær teknikken trin for trin på ét gennemgående eksempel. I del 3 bruger du en risikoanalyse med PRAM til at vælge PCT level 1 eller 2 for hver beslutning. Delene bygger videre på hinanden, men kan også tages hver for sig.</p>
+        <a class="course-choice-card pct-video-card" href="https://youtu.be/eISOKArOPSA" target="_blank" rel="noopener noreferrer">
+          <span class="pct-video-thumbnail" aria-hidden="true">
+            <img src="images/pct-introduktion-video.jpg" alt="" width="1280" height="720" loading="lazy">
+            <span class="pct-video-play">
+              <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+          </span>
+          <div class="pct-video-copy">
+            <small>Video · 10 minutter · Start her</small>
+            <strong>Introduktion til procescyklustest (PCT)</strong>
+            <span>Se videoen, og få en introduktion til teknikken, inden du selv arbejder med de tre dele nedenfor.</span>
+            <em>Se introduktionen på YouTube ↗</em>
+            <span>Åbner i en ny fane</span>
+          </div>
+        </a>
+        <div class="course-choice-grid tools-grid" aria-label="Testteknikker">
+          <a class="course-choice-card" href="procescyklustest.html">
+            <small>Del 1 · 10 min.</small>
+            <strong>PCT level 1</strong>
+            <span>Find testscenarier i en arbejdsgang, der er tegnet som flowchart. Du lærer, hvad dækningselementet er, og bygger testscenarier, til alle forgreninger er dækket. Med en infoboks om forskellen på PCT level 1 og forgreningstest i ISTQB.</span>
+            <em>Start med del 1</em>
+          </a>
+          <a class="course-choice-card" href="procescyklustest-level-2.html">
+            <small>Del 2 · 10-15 min.</small>
+            <strong>PCT level 2</strong>
+            <span>Samme arbejdsgang, men nu skal hver kombination af en forgrening ind og en forgrening ud af en beslutning testes. Du ser, hvad 100 % dækning på level 2 kræver, og finder en defekt, som level 1 ikke fanger.</span>
+            <em>Prøv del 2</em>
+          </a>
+          <a class="course-choice-card" href="risikoanalyse-pram.html">
+            <small>Del 3 · 20 min.</small>
+            <strong>Risikobaseret PCT med PRAM</strong>
+            <span>Lav en produktrisikoanalyse med PRAM: vurdér sandsynlighed og effekt, og beregn risikoprioriteten. Brug den til at vælge PCT level 1 eller PCT level 2 for hver beslutning, byg testscenarierne, og se, om de finder defekten.</span>
+            <em>Prøv del 3</em>
+          </a>
+        </div>
+
+        <h2 class="tools-group-title"><span class="text-brand">Ækvivalens&shy;partitionering</span> og <span class="text-brand">grænseværdi&shy;analyse</span> <span class="tools-group-count">i fem dele</span></h2>
+        <p class="tools-group-lead">Ækvivalenspartitionering (EP) og grænseværdianalyse (BVA) er black box-teknikker. Du deler systemets data i partitioner og tester én værdi fra hver og værdierne ved grænserne. I del 5 bruger du en risikoanalyse med PRAM til at vælge testteknik ved hver grænse. Delene bruger samme case som PCT-delene, men kan tages uden dem.</p>
+        <p class="tools-group-lead">Gennemgangene kører i din browser. Dine svar gemmes kun midlertidigt i browserfanen, og intet bliver sendt nogen steder hen.</p>
+        <div class="course-choice-grid tools-grid" aria-label="Ækvivalenspartitionering og grænseværdianalyse">
+          <a class="course-choice-card" href="aekvivalenspartitionering.html">
+            <small>Del 1 · 10-15 min.</small>
+            <strong>Ækvivalenspartitionering (EP)</strong>
+            <span>Del data i partitioner, der forventes behandlet ens, og test én værdi fra hver. Du lærer ordene, positive og negative test, de forskellige typer af partitioner, og hvad 100 % dækning kræver.</span>
+            <em>Start med del 1</em>
+          </a>
+          <a class="course-choice-card" href="aekvivalenspartitionering-each-choice.html">
+            <small>Del 2 · 10 min.</small>
+            <strong>EP med Each Choice-dækning</strong>
+            <span>Lav test med flere dataelementer, og se hvorfor en vigtig kombination kan mangle, selv ved 100 % dækning.</span>
+            <em>Prøv del 2</em>
+          </a>
+          <a class="course-choice-card" href="graensevaerdianalyse.html">
+            <small>Del 3 · 10 min.</small>
+            <strong>Grænseværdianalyse: 2-værdi BVA</strong>
+            <span>Sæt stregen mellem partitionerne. Test værdien lige på hver side af grænsen, og mål dækningen.</span>
+            <em>Prøv del 3</em>
+          </a>
+          <a class="course-choice-card" href="graensevaerdianalyse-3-vaerdi.html">
+            <small>Del 4 · 10 min.</small>
+            <strong>Grænseværdianalyse: 3-værdi BVA</strong>
+            <span>Test hver grænseværdi og dens naboer. Se, hvordan en ekstra testværdi kan afsløre en defekt.</span>
+            <em>Prøv del 4</em>
+          </a>
+          <a class="course-choice-card" href="graensevaerdianalyse-pram.html">
+            <small>Del 5 · 10 min.</small>
+            <strong>Risikobaseret EP og BVA med PRAM</strong>
+            <span>Kombinér teknikkerne efter risikoen. Brug en produktrisikoanalyse med PRAM til at vælge testteknik ved hver grænse: kun EP, EP + 2-værdi BVA eller EP + 3-værdi BVA. Se, om dine valg finder defekten.</span>
+            <em>Prøv del 5</em>
+          </a>
+        </div>
+        <div class="course-choice-grid tools-grid" aria-label="Flere testteknikker">
+          <div class="course-choice-card tools-card-later" aria-disabled="true">
+            <small>Kommer senere</small>
+            <strong>Flere brugbare testteknikker</strong>
+            <span>Der kommer flere gennemgange af testteknikker, du kan bruge i praksis. De bygges op på samme måde: trin for trin på ét gennemgående eksempel.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontakt" class="bg-brand-dark text-white py-16"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="grid grid-cols-1 md:grid-cols-3 gap-8"><div><img src="images/Logo Bjorstrup 13.png" alt="Bjorstrup.dk" class="h-12 w-auto mb-6 invert brightness-0"><p class="text-white/80">Du er meget velkommen til at kontakte mig for en uforpligtende snak.</p></div><div><h2 class="text-xl font-semibold mb-4">Kontakt</h2><p class="text-white/80"><a href="tel:+4527208017">27 20 80 17</a><br><a href="mailto:Lars@bjorstrup.dk">Lars@bjorstrup.dk</a></p></div><div><h2 class="text-xl font-semibold mb-4">Firmaoplysninger</h2><p class="text-white/80">CVR-nr: DK44239035<br>Valbygårdsvej 45, 1.tv<br>2500 Valby</p></div></div><div class="border-t border-white/20 mt-12 pt-8 text-center text-white/60 text-sm">Bjorstrup.dk en del af EyeSnack ApS. Alle rettigheder forbeholdes.</div></div></footer>
+  <div class="mobile-sticky-cta" aria-label="Hurtige handlinger">
+    <button id="mobile-menu-btn" class="mobile-menu-toggle-button" type="button" aria-label="&Aring;bn menu" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
+    <a href="mailto:Lars@bjorstrup.dk?subject=Book%20en%20uforpligtende%20snak" data-contact-open>Book en snak</a>
+  </div>
+  <div class="agenda-modal-backdrop contact-modal-backdrop" data-contact-modal hidden><div class="agenda-modal contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title"><button class="agenda-modal-close" type="button" aria-label="Luk kontaktformular" data-contact-close>&times;</button><h3 id="contact-modal-title">Book en uforpligtende snak</h3><p>Skriv kort om jeres team, så vender jeg tilbage.</p><form class="lead-form contact-form" data-contact-form novalidate><div class="contact-form-grid"><label><span>Navn</span><input type="text" name="name" autocomplete="name" required></label><label><span>Firma</span><input type="text" name="company" autocomplete="organization" required></label><label><span>Email</span><input type="email" name="email" autocomplete="email" required></label><label><span>Telefon <small>(valgfrit)</small></span><input type="tel" name="phone" autocomplete="tel"></label><label class="contact-message"><span>Besked</span><textarea name="message" rows="5" required></textarea></label></div><label class="agenda-consent contact-consent"><input type="checkbox" name="consent" required><span>Jeg accepterer, at bjorstrup.dk må kontakte mig om min besked.</span></label><div class="agenda-form-actions"><button class="agenda-submit-button" type="submit" data-contact-submit>Send forespørgsel</button><p class="form-status" role="status" aria-live="polite" data-contact-status></p></div></form></div></div>
+  <script>
+    const btn = document.getElementById('mobile-menu-btn'); const menu = document.getElementById('mobile-menu');
+    if (btn && menu) { btn.addEventListener('click', () => { const isOpen = menu.classList.toggle('hidden') === false; btn.setAttribute('aria-expanded', String(isOpen)); }); menu.querySelectorAll('a, button').forEach((link) => link.addEventListener('click', () => { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); })); }
+  </script>
+</body>
+</html>

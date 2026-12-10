@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="da" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <title>Grænseværdianalyse: 2-værdi BVA | Testteknikker | Bjorstrup.dk</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Del 3 af 5: Find og test værdien lige på hver side af hver grænse.">
+  <link rel="canonical" href="https://bjorstrup.dk/graensevaerdianalyse.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:site_name" content="Bjorstrup.dk">
+  <meta property="og:url" content="https://bjorstrup.dk/graensevaerdianalyse.html">
+  <meta property="og:title" content="Grænseværdianalyse: 2-værdi BVA">
+  <meta property="og:description" content="Del 3 af 5: Find og test værdien lige på hver side af hver grænse.">
+  <meta property="og:image" content="https://bjorstrup.dk/images/og-bjorstrup.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="agenda-designer.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="tailwind.css">
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="procescyklustest.css?v=20261121ap">
+  <link rel="stylesheet" href="ep-bva.css?v=20261124c">
+</head>
+<body class="course-page bg-white text-gray-800 antialiased">
+  <nav class="site-navigation fixed z-50 pointer-events-none" aria-label="Prim&aelig;r navigation">
+    <div class="site-navigation-inner">
+      <div class="site-navigation-row">
+        <div class="desktop-side-menu bg-white/95 border border-gray-100 px-4 py-4 shadow-md pointer-events-auto">
+          <ul class="desktop-side-menu-list">
+            <li><a href="index.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Forside</a></li>
+            <li><a href="om-undervisningen.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Om undervisningen</a></li>
+            <li><a href="prisberegner.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Priser</a></li>
+            <li><a id="link-agendadesigner-desktop" href="vaelg-kursus.html" class="text-gray-800 hover:text-brand font-medium transition-colors">V&aelig;lg kursus</a></li>
+            <li><a href="testteknikker.html" class="text-brand font-bold transition-colors" aria-current="page">Testteknikker</a></li>
+            <li><a href="billeder.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Billeder</a></li>
+            <li><a href="videoer.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Videoer</a></li>
+            <li><a href="index.html#maalgruppe" class="text-gray-800 hover:text-brand font-medium transition-colors">M&aring;lgruppe</a></li>
+            <li><a href="mailto:Lars@bjorstrup.dk?subject=Book%20en%20uforpligtende%20snak" id="button-contact-desktop" class="nav-primary-cta" data-contact-open>Book en snak</a></li>
+            <li><a id="link-company-info-desktop" href="#kontakt" class="text-gray-800 hover:text-brand font-medium transition-colors">Firmaoplysninger</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="mobile-menu-panel hidden bg-white shadow-lg pointer-events-auto">
+    <ul class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+      <li><a href="index.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Forside</a></li>
+      <li><a href="om-undervisningen.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Om undervisningen</a></li>
+      <li><a href="prisberegner.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Priser</a></li>
+      <li><a id="link-agendadesigner-mobile" href="vaelg-kursus.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">V&aelig;lg kursus</a></li>
+      <li><a href="testteknikker.html" class="block px-3 py-2 text-brand bg-gray-50 font-bold" aria-current="page">Testteknikker</a></li>
+      <li><a href="billeder.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Billeder</a></li>
+      <li><a href="videoer.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Videoer</a></li>
+      <li><a href="index.html#maalgruppe" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">M&aring;lgruppe</a></li>
+      <li><a href="mailto:Lars@bjorstrup.dk?subject=Book%20en%20uforpligtende%20snak" id="button-contact-mobile" class="block w-full px-3 py-2 text-left hover:bg-gray-50 mobile-menu-primary" data-contact-open>Book en snak</a></li>
+      <li><a id="link-company-info-mobile" href="#kontakt" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Firmaoplysninger</a></li>
+    </ul>
+  </div>
+
+    <main>
+    <section id="aekvivalenspartitionering" class="course-choice-section pct-section epb-section" aria-labelledby="pct-title">
+      <div class="course-choice-inner">
+        <div class="course-choice-heading course-page-heading">
+          <p class="pricing-mini-kicker"><a href="testteknikker.html">Testteknikker</a> · Ækvivalenspartitionering og grænseværdianalyse · Del 3 af 5</p>
+          <h1 id="pct-title">Grænseværdianalyse: 2-værdi BVA</h1>
+          <p>Find og test værdien lige på hver side af hver grænse.</p>
+        </div>
+
+        <div id="pct-app" data-tool="epbva" data-part="3">
+          <noscript><p>Gennemgangen kræver JavaScript. Slå JavaScript til i din browser for at prøve den.</p></noscript>
+        </div>
+
+        <p class="pct-source">Ækvivalenspartitionering og grænseværdianalyse er black box-testteknikker. Casen er opdigtet, og enhver lighed med virkelige organisationer, systemer og personer er tilfældig. Intet bliver sendt nogen steder hen: dine fremskridt gemmes kun i din egen browser.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontakt" class="bg-brand-dark text-white py-16"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="grid grid-cols-1 md:grid-cols-3 gap-8"><div><img src="images/Logo Bjorstrup 13.png" alt="Bjorstrup.dk" class="h-12 w-auto mb-6 invert brightness-0"><p class="text-white/80">Du er meget velkommen til at kontakte mig for en uforpligtende snak.</p></div><div><h2 class="text-xl font-semibold mb-4">Kontakt</h2><p class="text-white/80"><a href="tel:+4527208017">27 20 80 17</a><br><a href="mailto:Lars@bjorstrup.dk">Lars@bjorstrup.dk</a></p></div><div><h2 class="text-xl font-semibold mb-4">Firmaoplysninger</h2><p class="text-white/80">CVR-nr: DK44239035<br>Valbygårdsvej 45, 1.tv<br>2500 Valby</p></div></div><div class="border-t border-white/20 mt-12 pt-8 text-center text-white/60 text-sm">Bjorstrup.dk en del af EyeSnack ApS. Alle rettigheder forbeholdes.</div></div></footer>
+  <div class="mobile-sticky-cta" aria-label="Hurtige handlinger">
+    <button id="mobile-menu-btn" class="mobile-menu-toggle-button" type="button" aria-label="&Aring;bn menu" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
+    <a href="mailto:Lars@bjorstrup.dk?subject=Book%20en%20uforpligtende%20snak" data-contact-open>Book en snak</a>
+  </div>
+  <div class="agenda-modal-backdrop contact-modal-backdrop" data-contact-modal hidden><div class="agenda-modal contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title"><button class="agenda-modal-close" type="button" aria-label="Luk kontaktformular" data-contact-close>&times;</button><h3 id="contact-modal-title">Book en uforpligtende snak</h3><p>Skriv kort om jeres team, så vender jeg tilbage.</p><form class="lead-form contact-form" data-contact-form novalidate><div class="contact-form-grid"><label><span>Navn</span><input type="text" name="name" autocomplete="name" required></label><label><span>Firma</span><input type="text" name="company" autocomplete="organization" required></label><label><span>Email</span><input type="email" name="email" autocomplete="email" required></label><label><span>Telefon <small>(valgfrit)</small></span><input type="tel" name="phone" autocomplete="tel"></label><label class="contact-message"><span>Besked</span><textarea name="message" rows="5" required></textarea></label></div><label class="agenda-consent contact-consent"><input type="checkbox" name="consent" required><span>Jeg accepterer, at bjorstrup.dk må kontakte mig om min besked.</span></label><div class="agenda-form-actions"><button class="agenda-submit-button" type="submit" data-contact-submit>Send forespørgsel</button><p class="form-status" role="status" aria-live="polite" data-contact-status></p></div></form></div></div>
+  <script>
+    const btn = document.getElementById('mobile-menu-btn'); const menu = document.getElementById('mobile-menu');
+    if (btn && menu) { btn.addEventListener('click', () => { const isOpen = menu.classList.toggle('hidden') === false; btn.setAttribute('aria-expanded', String(isOpen)); }); menu.querySelectorAll('a, button').forEach((link) => link.addEventListener('click', () => { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); })); }
+  </script>
+  <script src="ep-bva.js?v=20261124d"></script>
+</body>
+</html>

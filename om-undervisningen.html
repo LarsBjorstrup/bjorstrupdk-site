@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="da" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <title>Skræddersyet undervisning og inspiration | Bjorstrup.dk</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jeg tilbyder 1-3 dages kurser og længere undervisningsforløb - alt efter hvad vi aftaler omkring indhold og hvilke dage, der passer bedst for jer.">
+  <link rel="canonical" href="https://bjorstrup.dk/om-undervisningen.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:site_name" content="Bjorstrup.dk">
+  <meta property="og:url" content="https://bjorstrup.dk/om-undervisningen.html">
+  <meta property="og:title" content="Skræddersyet undervisning og inspiration">
+  <meta property="og:description" content="Jeg tilbyder 1-3 dages kurser og længere undervisningsforløb - alt efter hvad vi aftaler omkring indhold og hvilke dage, der passer bedst for jer.">
+  <meta property="og:image" content="https://bjorstrup.dk/images/og-bjorstrup.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="agenda-designer.css?v=20261123-headings">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="app.js" defer></script>
+  <style>
+    .about-section {
+      padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+    }
+
+    .about-section-alt {
+      background: #f8faf7;
+      border-block: 1px solid rgba(58, 125, 43, 0.14);
+    }
+
+    .about-card {
+      border: 1px solid rgba(58, 125, 43, 0.18);
+      border-radius: 0.75rem;
+      background: #ffffff;
+      box-shadow: 0 18px 42px rgba(17, 24, 39, 0.07);
+    }
+
+    .about-heading {
+      margin: 0;
+      color: #111827;
+      font-size: var(--site-section-heading-size);
+      line-height: var(--site-section-heading-line-height);
+      font-weight: var(--site-section-heading-weight);
+    }
+
+    .about-lede {
+      margin: 0;
+      color: #4b5563;
+      font-size: clamp(1.02rem, 2vw, 1.18rem);
+      line-height: 1.65;
+    }
+
+    .about-jump-nav {
+      border-top: 1px solid rgba(58, 125, 43, 0.12);
+      border-bottom: 1px solid rgba(58, 125, 43, 0.12);
+      background: #f8faf7;
+    }
+
+    .about-jump-nav-inner {
+      width: min(72rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 1.1rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-jump-nav a {
+      display: inline-flex;
+      box-sizing: border-box;
+      min-height: 2.45rem;
+      min-width: 0;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(58, 125, 43, 0.25);
+      border-radius: 999px;
+      background: #ffffff;
+      color: #28571e;
+      padding: 0.6rem 0.95rem;
+      font-size: 0.9rem;
+      font-weight: 850;
+      transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .about-jump-nav a:hover,
+    .about-jump-nav a:focus-visible {
+      background: #28571e;
+      border-color: #28571e;
+      color: #ffffff;
+      outline: none;
+    }
+
+    @media (max-width: 760px) {
+      .about-jump-nav-inner {
+        width: min(100% - 3rem, 22rem);
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .about-jump-nav a {
+        padding-right: 0.7rem;
+        padding-left: 0.7rem;
+        text-align: center;
+      }
+
+      .about-jump-nav a:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="tailwind.css">
+</head>
+<body class="course-page bg-white text-gray-800 antialiased">
+  <nav class="site-navigation fixed z-50 pointer-events-none" aria-label="Prim&aelig;r navigation">
+    <div class="site-navigation-inner">
+      <div class="site-navigation-row">
+        <div class="desktop-side-menu bg-white/95 border border-gray-100 px-4 py-4 shadow-md pointer-events-auto">
+          <ul class="desktop-side-menu-list">
+            <li><a href="index.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Forside</a></li>
+            <li><a href="om-undervisningen.html" class="text-brand font-bold transition-colors" aria-current="page">Om undervisningen</a></li>
+            <li><a href="prisberegner.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Priser</a></li>
+            <li><a id="link-agendadesigner-desktop" href="vaelg-kursus.html" class="text-gray-800 hover:text-brand font-medium transition-colors">V&aelig;lg kursus</a></li>
+            <li><a href="testteknikker.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Testteknikker</a></li>
+            <li><a href="billeder.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Billeder</a></li>
+            <li><a href="videoer.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Videoer</a></li>
+            <li><a href="index.html#maalgruppe" class="text-gray-800 hover:text-brand font-medium transition-colors">M&aring;lgruppe</a></li>
+            <li><a href="mailto:Lars@bjorstrup.dk?subject=Book%20en%20uforpligtende%20snak" id="button-contact-desktop" class="nav-primary-cta" data-contact-open>Book en snak</a></li>
+            <li><a id="link-company-info-desktop" href="#kontakt" class="text-gray-800 hover:text-brand font-medium transition-colors">Firmaoplysninger</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="mobile-menu-panel hidden bg-white shadow-lg pointer-events-auto">
+    <ul class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+      <li><a href="index.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Forside</a></li>
+      <li><a href="om-undervisningen.html" class="block px-3 py-2 text-brand bg-gray-50 font-bold" aria-current="page">Om undervisningen</a></li>
+      <li><a href="prisberegner.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Priser</a></li>
+      <li><a id="link-agendadesigner-mobile" href="vaelg-kursus.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">V&aelig;lg kursus</a></li>
+      <li><a href="testteknikker.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Testteknikker</a></li>
+      <li><a href="billeder.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Billeder</a></li>
+      <li><a href="videoer.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Videoer</a></li>
+      <li><a href="index.html#maalgruppe" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">M&aring;lgruppe</a></li>
+      <li><a href="mailto:Lars@bjorstrup.dk?subject=Book%20en%20uforpligtende%20snak" id="button-contact-mobile" class="block w-full px-3 py-2 text-left hover:bg-gray-50 mobile-menu-primary" data-contact-open>Book en snak</a></li>
+      <li><a id="link-company-info-mobile" href="#kontakt" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Firmaoplysninger</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <section class="course-page-hero">
+      <div class="course-page-content">
+        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] gap-8 lg:gap-12 items-center">
+          <div class="about-card bg-brand/10 p-6 md:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6 lg:gap-7">
+            <div class="w-20 h-20 md:w-28 md:h-28 bg-white border-2 border-brand rounded-full flex items-center justify-center shrink-0 overflow-hidden p-2 shadow-sm">
+              <img src="images/Logo 14 ajusted sort mere kant 2 SORT PÅ HVID.png" alt="" class="w-full h-full object-contain" />
+            </div>
+            <div class="text-center sm:text-left flex-1">
+              <div class="font-bold text-gray-900 text-xl md:text-2xl leading-tight">Lars Bjørstrup</div>
+              <div class="text-brand font-semibold text-sm md:text-base mt-1 mb-4">QA manager & Underviser</div>
+              <p class="text-gray-700 leading-relaxed text-sm md:text-base">
+                Jeg arbejder som QA manager, og er desuden erfaren underviser, illustrator og facilitator. Med årtiers erfaring i IT-branchen står jeg klar til at hjælpe med at bygge bro mellem teori og praksis inden for test, AI og kvalitetssikring af software. Jeg er bl.a. certificeret i ISTQB Foundation, Advanced Test Management, Advanced Technical Test Analyst, Agile Tester Extension samt AiU Certified Tester in Artificial Intelligence (AI).
+              </p>
+            </div>
+          </div>
+
+          <div class="course-page-heading">
+            <p class="pricing-mini-kicker">Om undervisningen</p>
+            <h1><span class="text-brand">Skræddersyet</span> undervisning og inspiration</h1>
+            <p>Jeg tilbyder 1-3 dages kurser og længere undervisningsforløb - alt efter hvad vi aftaler omkring indhold og hvilke dage, der passer bedst for jer. Undervisningen foregår som udgangspunkt på <em>dansk</em>, men jeg underviser også meget gerne på <em>engelsk</em>, hvis I har et internationalt team.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="about-jump-nav" aria-label="Genveje på siden">
+      <div class="about-jump-nav-inner">
+        <a href="#formater">Undervisningsformer</a>
+        <a href="#filosofi">Filosofi</a>
+        <a href="videoer.html">Alle videoer</a>
+      </div>
+    </nav>
+
+    <section id="formater" class="about-section about-section-alt">
+      <div class="course-page-content">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+          <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 overflow-hidden flex flex-col">
+            <picture><source type="image/webp" srcset="images/1663790499076-card-top-480.webp 480w, images/1663790499076-card-top-960.webp 960w, images/1663790499076-card-top-1109.webp 1109w" sizes="(max-width: 767px) 100vw, 33vw"><img src="images/1663790499076-card-top.jpg" alt="Undervisning ved whiteboard på et softwaretestkursus" class="w-full h-48 object-cover border-b border-gray-100" width="1109" height="682" loading="lazy" decoding="async" /></picture>
+            <div class="p-8 flex-1 flex flex-col">
+              <h2 class="text-xl font-bold text-gray-900 mb-3">Kurser & Diplomforløb</h2>
+              <p class="text-gray-600 mb-4">Fra intensive 1-dags kurser til længerevarende diplomforløb. Interaktion og kundetilpassede løsninger er i højsædet, så I lærer det, I reelt har brug for i hverdagen.</p>
+              <ul class="text-sm text-gray-500 space-y-2">
+                <li class="flex items-start"><svg class="w-4 h-4 mr-2 mt-0.5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Diplomer til deltagerne</li>
+                <li class="flex items-start"><svg class="w-4 h-4 mr-2 mt-0.5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> On-site</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 overflow-hidden flex flex-col">
+            <picture><source type="image/webp" srcset="images/1770061968978-480.webp 480w, images/1770061968978-960.webp 960w, images/1770061968978-1280.webp 1280w" sizes="(max-width: 767px) 100vw, 33vw"><img src="images/1770061968978.jpg" alt="Foredrag og undervisning" class="w-full h-48 object-cover border-b border-gray-100" width="1280" height="1688" loading="lazy" decoding="async" /></picture>
+            <div class="p-8 flex-1 flex flex-col">
+              <h2 class="text-xl font-bold text-gray-900 mb-3">Teamdage & Webinarer</h2>
+              <p class="text-gray-600 mb-4">Skarpe, kundetilpassede indlæg, der engagerer hele rummet og skaber dialog. Perfekt til afdelingsdagen, gå-hjem-møde eller et arrangement hvor I vil giver jeres medarbejdere ny energi og viden.</p>
+              <ul class="text-sm text-gray-500 space-y-2">
+                <li class="flex items-start"><svg class="w-4 h-4 mr-2 mt-0.5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Teambuilding</li>
+                <li class="flex items-start"><svg class="w-4 h-4 mr-2 mt-0.5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> On-site eller Online</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 overflow-hidden flex flex-col">
+            <picture><source type="image/webp" srcset="images/1773699337013-480.webp 480w, images/1773699337013-960.webp 960w, images/1773699337013-1536.webp 1536w" sizes="(max-width: 767px) 100vw, 33vw"><img src="images/1773699337013.jpg" alt="Kollegaer samarbejder om et diagram" class="w-full h-48 object-cover border-b border-gray-100" width="1536" height="1536" loading="lazy" decoding="async" /></picture>
+            <div class="p-8 flex-1 flex flex-col">
+              <h2 class="text-xl font-bold text-gray-900 mb-3">Workshops omkring test</h2>
+              <p class="text-gray-600 mb-4">Gør fx testteknikker eller anden tør teori sjov med interaktive med kreative og illustrative workshops. Styrk samarbejdet i afdelingen med fokus på et fælles kvalitetsmål.</p>
+              <ul class="text-sm text-gray-500 space-y-2">
+                <li class="flex items-start"><svg class="w-4 h-4 mr-2 mt-0.5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Kreative og lærerige øvelser</li>
+                <li class="flex items-start"><svg class="w-4 h-4 mr-2 mt-0.5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Styrker tværfagligt samarbejde</li>
+                <li class="flex items-start"><svg class="w-4 h-4 mr-2 mt-0.5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> On-site eller Online</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="filosofi" class="about-section">
+      <div class="course-page-content">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div class="order-2">
+            <picture><source type="image/webp" srcset="images/1663790499076-480.webp 480w, images/1663790499076-960.webp 960w, images/1663790499076-1109.webp 1109w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="images/1663790499076.jpg" alt="Lars Bjørstrup ved whiteboard" class="w-full h-auto rounded-2xl shadow-xl object-cover" width="1109" height="1479" loading="lazy" decoding="async" style="aspect-ratio: 1109 / 1479" /></picture>
+          </div>
+          <div class="order-1 text-left">
+            <h2 class="about-heading mb-6"><span class="text-brand">Kvalitet</span> for alle</h2>
+            <p class="about-lede mb-8">
+              Jeg tror på fysisk, nærværende undervisning, der tager udgangspunkt i <em>jeres</em> virkelighed. Min undervisning er krydret med en grafisk visuel tilgang til læring - og så har vi det sjovt. Jeg bygger bro mellem teori og praksis og designer læringsforløb, der er tilpasset deltagerne - uanset rolle i organisationen.
+            </p>
+            <a href="mailto:Lars@bjorstrup.dk?subject=Book%20en%20uforpligtende%20snak" data-contact-open class="bg-brand hover:bg-brand-dark text-white font-semibold py-3 px-8 rounded-full transition-colors shadow-lg shadow-brand/30 inline-block">
+              Book en uforpligtende snak
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="kontakt" class="bg-brand-dark text-white py-16"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="grid grid-cols-1 md:grid-cols-3 gap-8"><div><img src="images/Logo Bjorstrup 13.png" alt="Bjorstrup.dk" class="h-12 w-auto mb-6 invert brightness-0"><p class="text-white/80">Du er meget velkommen til at kontakte mig for en uforpligtende snak.</p></div><div><h2 class="text-xl font-semibold mb-4">Kontakt</h2><p class="text-white/80"><a href="tel:+4527208017">27 20 80 17</a><br><a href="mailto:Lars@bjorstrup.dk">Lars@bjorstrup.dk</a></p></div><div><h2 class="text-xl font-semibold mb-4">Firmaoplysninger</h2><p class="text-white/80">CVR-nr: DK44239035<br>Valbygårdsvej 45, 1.tv<br>2500 Valby</p></div></div><div class="border-t border-white/20 mt-12 pt-8 text-center text-white/60 text-sm">Bjorstrup.dk en del af EyeSnack ApS. Alle rettigheder forbeholdes.</div></div></footer>
+  <div class="mobile-sticky-cta" aria-label="Hurtige handlinger">
+    <button id="mobile-menu-btn" class="mobile-menu-toggle-button" type="button" aria-label="&Aring;bn menu" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
+    <a href="mailto:Lars@bjorstrup.dk?subject=Book%20en%20uforpligtende%20snak" data-contact-open>Book en snak</a>
+  </div>
+  <div class="agenda-modal-backdrop contact-modal-backdrop" data-contact-modal hidden><div class="agenda-modal contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title"><button class="agenda-modal-close" type="button" aria-label="Luk kontaktformular" data-contact-close>&times;</button><h3 id="contact-modal-title">Book en uforpligtende snak</h3><p>Skriv kort om jeres team, så vender jeg tilbage.</p><form class="lead-form contact-form" data-contact-form novalidate><div class="contact-form-grid"><label><span>Navn</span><input type="text" name="name" autocomplete="name" required></label><label><span>Firma</span><input type="text" name="company" autocomplete="organization" required></label><label><span>Email</span><input type="email" name="email" autocomplete="email" required></label><label><span>Telefon <small>(valgfrit)</small></span><input type="tel" name="phone" autocomplete="tel"></label><label class="contact-message"><span>Besked</span><textarea name="message" rows="5" required></textarea></label></div><label class="agenda-consent contact-consent"><input type="checkbox" name="consent" required><span>Jeg accepterer, at bjorstrup.dk må kontakte mig om min besked.</span></label><div class="agenda-form-actions"><button class="agenda-submit-button" type="submit" data-contact-submit>Send forespørgsel</button><p class="form-status" role="status" aria-live="polite" data-contact-status></p></div></form></div></div>
+  <script>
+    const btn = document.getElementById('mobile-menu-btn'); const menu = document.getElementById('mobile-menu');
+    if (btn && menu) { btn.addEventListener('click', () => { const isOpen = menu.classList.toggle('hidden') === false; btn.setAttribute('aria-expanded', String(isOpen)); }); menu.querySelectorAll('a, button').forEach((link) => link.addEventListener('click', () => { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); })); }
+  </script>
+</body>
+</html>

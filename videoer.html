@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="da" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <title>Alle videoer om softwaretest og kvalitet | Bjorstrup.dk</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Se korte forklaringer, workshopglimt og praktiske pointer om test, risiko, regressionstest og kvalitetssikring.">
+  <link rel="canonical" href="https://bjorstrup.dk/videoer.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:site_name" content="Bjorstrup.dk">
+  <meta property="og:url" content="https://bjorstrup.dk/videoer.html">
+  <meta property="og:title" content="Alle videoer om softwaretest og kvalitet">
+  <meta property="og:description" content="Se korte forklaringer, workshopglimt og praktiske pointer om test, risiko, regressionstest og kvalitetssikring.">
+  <meta property="og:image" content="https://bjorstrup.dk/images/og-bjorstrup.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- Google Tag Manager -->
+  <script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-PPN8H2WT');
+  </script>
+  <!-- End Google Tag Manager -->
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="agenda-designer.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="app.js" defer></script>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .video-page-content {
+      min-width: 0;
+      width: min(100% - 2rem, 80rem);
+      max-width: calc(100% - 2rem) !important;
+      box-sizing: border-box;
+      margin-right: auto;
+      margin-left: auto;
+      padding-right: 0 !important;
+      padding-left: 0 !important;
+    }
+
+    .video-page-title,
+    .video-page-copy {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      max-width: 100%;
+    }
+
+    .video-page-title {
+      font-size: clamp(2rem, 8.6vw, 3rem) !important;
+      line-height: 1.08 !important;
+    }
+
+    .video-page-kicker {
+      margin-bottom: 0.75rem;
+    }
+
+    .site-navigation {
+      position: fixed;
+      top: 0.75rem;
+      left: auto;
+      right: 0.75rem;
+      width: 3rem;
+      height: 3rem;
+      display: none;
+      z-index: 1000;
+      pointer-events: none;
+    }
+
+    .site-navigation-inner {
+      padding: 0;
+    }
+
+    .site-navigation-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .mobile-menu-panel {
+      position: fixed;
+      left: 1.5rem;
+      right: auto;
+      width: min(21rem, calc(100vw - 5.5rem));
+      bottom: calc(4.75rem + env(safe-area-inset-bottom));
+      z-index: 90;
+      max-height: min(70vh, 26rem);
+      overflow-y: auto;
+      border: 1px solid rgba(17, 24, 39, 0.08);
+      border-radius: 0.5rem;
+      overflow: hidden;
+    }
+
+    .mobile-menu-panel.hidden {
+      display: none;
+    }
+
+    .desktop-side-menu {
+      display: none;
+      border-radius: 0.75rem;
+      background: #28571e !important;
+      border: 1px solid rgba(255, 255, 255, 0.24) !important;
+      box-shadow: 0 18px 42px rgba(17, 24, 39, 0.24) !important;
+      pointer-events: auto;
+    }
+
+    .desktop-side-menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      min-width: 9.75rem;
+    }
+
+    .desktop-side-menu-list a,
+    .desktop-side-menu-list button {
+      width: 100%;
+      min-height: 2.35rem;
+      box-sizing: border-box;
+    }
+
+    .desktop-side-menu-list a {
+      display: flex;
+      align-items: center;
+      border-radius: 0.5rem;
+      padding: 0.42rem 0.65rem;
+      color: #ffffff !important;
+      transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+    }
+
+    .desktop-side-menu-list a.text-brand,
+    .desktop-side-menu-list a.is-active,
+    .desktop-side-menu-list a[aria-current] {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff !important;
+      font-weight: 900;
+    }
+
+    .desktop-side-menu-list a:hover,
+    .desktop-side-menu-list a:focus-visible {
+      background: #ffffff !important;
+      color: #28571e !important;
+      outline: none;
+      transform: translateX(2px);
+    }
+
+    .nav-primary-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 2.35rem;
+      border: 0;
+      border-radius: 0.5rem;
+      padding: 0.42rem 0.65rem;
+      color: #ffffff;
+      background: transparent;
+      font: inherit;
+      font-weight: 800;
+      text-align: left;
+      transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+      cursor: pointer;
+    }
+
+    .nav-primary-cta:hover,
+    .nav-primary-cta:focus-visible {
+      color: #28571e;
+      background: #ffffff !important;
+      outline: none;
+      transform: translateX(2px);
+    }
+
+    .mobile-menu-primary {
+      color: #28571e;
+      font-weight: 800;
+    }
+
+    .mobile-menu-panel a.is-active,
+    .mobile-menu-panel a[aria-current] {
+      background: #f8faf7 !important;
+      color: #28571e !important;
+      font-weight: 900;
+    }
+
+    .mobile-sticky-cta {
+      position: fixed;
+      left: 1.5rem;
+      right: auto;
+      bottom: 0;
+      width: min(21rem, calc(100vw - 5.5rem));
+      z-index: 70;
+      display: none;
+      box-sizing: border-box;
+      gap: 0.45rem;
+      padding: 0.55rem 0.55rem calc(0.55rem + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(58, 125, 43, 0.18);
+      border-bottom: 0;
+      border-radius: 0.75rem 0.75rem 0 0;
+      box-shadow: 0 -14px 34px rgba(17, 24, 39, 0.13);
+      backdrop-filter: blur(12px);
+    }
+
+    .mobile-sticky-cta button,
+    .mobile-sticky-cta a {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      min-height: 2.75rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .mobile-sticky-cta button {
+      border: 0;
+      color: #ffffff;
+      background: #3a7d2b;
+    }
+
+    .mobile-sticky-cta a[data-contact-open] {
+      border: 0;
+      color: #ffffff;
+      background: #3a7d2b;
+    }
+
+    .mobile-sticky-cta .mobile-menu-toggle-button {
+      color: #28571e;
+      border: 1px solid rgba(58, 125, 43, 0.35);
+      background: #ffffff;
+    }
+
+    @media (min-width: 768px) {
+      .video-page-content {
+        padding-left: clamp(10rem, 15vw, 13rem) !important;
+      }
+
+      .video-page-title {
+        font-size: clamp(2.5rem, 4vw, 3.5rem) !important;
+      }
+
+      .site-navigation {
+        display: block;
+        top: clamp(220px, 31vh, 380px);
+        right: auto;
+        left: clamp(0.75rem, 1.6vw, 1.5rem);
+        width: auto;
+        height: auto;
+        transform: translateY(-50%);
+      }
+
+      .site-navigation-row {
+        display: block;
+      }
+
+      .desktop-side-menu {
+        display: block;
+        max-height: calc(100dvh - 2rem);
+        overflow-y: auto;
+      }
+
+      .mobile-menu-panel {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+      }
+
+      .video-page-content {
+        width: min(22rem, calc(100vw - 2rem)) !important;
+        max-width: min(22rem, calc(100vw - 2rem)) !important;
+        margin-left: 1rem !important;
+        margin-right: auto !important;
+      }
+
+      .mobile-sticky-cta {
+        display: grid;
+        grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="tailwind.css">
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript>
+    <iframe title="Google Tag Manager" src="https://www.googletagmanager.com/ns.html?id=GTM-PPN8H2WT"
+      height="0" width="0" style="display:none;visibility:hidden"></iframe>
+  </noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <nav class="site-navigation fixed z-50 pointer-events-none" aria-label="Prim&aelig;r navigation">
+    <div class="site-navigation-inner">
+      <div class="site-navigation-row">
+        <div class="desktop-side-menu bg-white/95 border border-gray-100 px-4 py-4 shadow-md pointer-events-auto">
+          <ul class="desktop-side-menu-list">
+            <li><a href="index.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Forside</a></li>
+            <li><a href="om-undervisningen.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Om undervisningen</a></li>
+            <li><a href="prisberegner.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Priser</a></li>
+            <li><a id="link-agendadesigner-desktop" href="vaelg-kursus.html" class="text-gray-800 hover:text-brand font-medium transition-colors">V&aelig;lg kursus</a></li>
+            <li><a href="testteknikker.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Testteknikker</a></li>
+            <li><a href="billeder.html" class="text-gray-800 hover:text-brand font-medium transition-colors">Billeder</a></li>
+            <li><a href="videoer.html" class="text-brand font-bold transition-colors" aria-current="page">Videoer</a></li>
+            <li><a href="index.html#maalgruppe" class="text-gray-800 hover:text-brand font-medium transition-colors">M&aring;lgruppe</a></li>
+            <li><a href="mailto:Lars@bjorstrup.dk?subject=Book%20en%20uforpligtende%20snak" id="button-contact-desktop" class="nav-primary-cta" data-contact-open>Book en snak</a></li>
+            <li><a id="link-company-info-desktop" href="#kontakt" class="text-gray-800 hover:text-brand font-medium transition-colors">Firmaoplysninger</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="mobile-menu-panel hidden bg-white shadow-lg pointer-events-auto">
+    <ul class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+      <li><a href="index.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Forside</a></li>
+      <li><a href="om-undervisningen.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Om undervisningen</a></li>
+      <li><a href="prisberegner.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Priser</a></li>
+      <li><a id="link-agendadesigner-mobile" href="vaelg-kursus.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">V&aelig;lg kursus</a></li>
+      <li><a href="testteknikker.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Testteknikker</a></li>
+      <li><a href="billeder.html" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Billeder</a></li>
+      <li><a href="videoer.html" class="block px-3 py-2 text-brand bg-gray-50 font-bold" aria-current="page">Videoer</a></li>
+      <li><a href="index.html#maalgruppe" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">M&aring;lgruppe</a></li>
+      <li><a href="mailto:Lars@bjorstrup.dk?subject=Book%20en%20uforpligtende%20snak" id="button-contact-mobile" class="block w-full px-3 py-2 text-left hover:bg-gray-50 mobile-menu-primary" data-contact-open>Book en snak</a></li>
+      <li><a id="link-company-info-mobile" href="#kontakt" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-brand font-medium">Firmaoplysninger</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <section class="pt-24 pb-14 md:pt-28 md:pb-16 bg-white border-b border-gray-100">
+      <div class="video-page-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,0.95fr)_minmax(280px,0.55fr)] gap-8 lg:gap-12 items-center">
+          <div>
+            <p class="pricing-mini-kicker video-page-kicker">Videoer</p>
+            <h1 class="video-page-title text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-5">Alle videoer om softwaretest og <span class="text-brand">kvalitet</span></h1>
+            <p class="video-page-copy text-lg md:text-xl text-gray-600 leading-relaxed max-w-3xl">Se korte forklaringer, workshopglimt og praktiske pointer om test, risiko, regressionstest og kvalitetssikring.</p>
+            <a href="#videoer" class="mt-7 inline-flex min-h-12 items-center justify-center rounded-full border border-brand/30 bg-white px-5 py-3 text-sm font-extrabold text-brand shadow-sm transition hover:bg-brand hover:text-white">
+              Til seneste videoer
+            </a>
+          </div>
+          <div class="subpage-logo-card">
+            <img src="images/Logo 14 ajusted sort mere kant 2 SORT PÅ HVID.png" alt="" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="videoer" class="py-20 bg-gray-50 border-t border-gray-100">
+      <div class="video-page-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+          <div class="space-y-4 flex flex-col items-center w-full overflow-hidden">
+            <h2 class="text-sm font-semibold text-gray-900 text-center w-full" title="Introduktion til procescyklustest (PCT) · 10 minutter">Introduktion til procescyklustest (PCT) · 10 minutter</h2>
+            <div
+              class="relative w-full aspect-video rounded-2xl overflow-hidden shadow-lg border border-gray-100 group cursor-pointer bg-white"
+              data-youtube-id="eISOKArOPSA"
+              data-youtube-title="Introduktion til procescyklustest (PCT)"
+            >
+              <img
+                src="images/pct-introduktion-video.jpg"
+                alt="Thumbnail for introduktion til procescyklustest (PCT)"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                width="1280" height="720" loading="lazy" decoding="async"
+              />
+              <div class="absolute inset-0 bg-black/5 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <div class="w-12 h-12 bg-red-600/90 backdrop-blur-sm text-white rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300">
+                  <svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+              </div>
+              <a href="https://www.youtube.com/watch?v=eISOKArOPSA" target="_blank" rel="noopener" class="absolute right-3 bottom-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-gray-800 shadow-sm hover:text-brand">Se på YouTube<span class="sr-only"> (åbner i nyt vindue)</span></a>
+            </div>
+          </div>
+
+          <div class="space-y-4 flex flex-col items-center w-full overflow-hidden">
+            <h2 class="text-sm font-semibold text-gray-900 text-center w-full truncate" title="Bugmaster">Bugmaster</h2>
+            <div
+              class="relative w-full aspect-video rounded-2xl overflow-hidden shadow-lg border border-gray-100 group cursor-pointer bg-white"
+              data-youtube-id="iOg-_h24eW0"
+              data-youtube-title="Bugmaster"
+              data-youtube-external-url="https://www.youtube.com/shorts/iOg-_h24eW0"
+            >
+              <img 
+                src="https://img.youtube.com/vi/iOg-_h24eW0/hqdefault.jpg" 
+                alt="Thumbnail for Bugmaster" 
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-black/5 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <div class="w-12 h-12 bg-red-600/90 backdrop-blur-sm text-white rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300">
+                  <svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+              </div>
+              <a href="https://www.youtube.com/shorts/iOg-_h24eW0" target="_blank" rel="noopener" class="absolute right-3 bottom-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-gray-800 shadow-sm hover:text-brand">Se på YouTube<span class="sr-only"> (åbner i nyt vindue)</span></a>
+            </div>
+          </div>
+
+          <div class="space-y-4 flex flex-col items-center w-full overflow-hidden">
+            <h2 class="text-sm font-semibold text-gray-900 text-center w-full truncate" title="Testniveauer & pyramiden (Kort)">Testniveauer & pyramiden (Kort)</h2>
+            <div
+              class="relative w-full aspect-video rounded-2xl overflow-hidden shadow-lg border border-gray-100 group cursor-pointer bg-white"
+              data-youtube-id="49s2bwIAA14"
+              data-youtube-title="Snak om testniveauer og testpyramiden KORT UDGAVE"
+            >
+              <picture><source type="image/webp" srcset="images/Thumb%20til%20Linkedin%2001-480.webp 480w, images/Thumb%20til%20Linkedin%2001-937.webp 937w" sizes="(max-width: 767px) 100vw, 33vw"><img 
+                src="images/Thumb til Linkedin 01.png" 
+                alt="Thumbnail for Testpyramiden kort udgave" 
+                class="w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-105" width="937" height="937" loading="lazy" decoding="async" /></picture>
+              <div class="absolute inset-0 bg-black/5 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <div class="w-12 h-12 bg-red-600/90 backdrop-blur-sm text-white rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300">
+                  <svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+              </div>
+              <a href="https://www.youtube.com/watch?v=49s2bwIAA14" target="_blank" rel="noopener" class="absolute right-3 bottom-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-gray-800 shadow-sm hover:text-brand">Se på YouTube<span class="sr-only"> (åbner i nyt vindue)</span></a>
+            </div>
+          </div>
+
+          <div class="space-y-4 flex flex-col items-center w-full overflow-hidden">
+            <h2 class="text-sm font-semibold text-gray-900 text-center w-full truncate" title="Workshop: Test af arbejdsgange">Workshop: Test af arbejdsgange</h2>
+            <div
+              class="relative w-full aspect-video rounded-2xl overflow-hidden shadow-lg border border-gray-100 group cursor-pointer bg-white"
+              data-youtube-id="qQyEVCp64ec"
+              data-youtube-title="AKA-IT workshop"
+            >
+              <picture><source type="image/webp" srcset="images/Thumb%20AKA-IT%20workshop-477.webp 477w" sizes="(max-width: 767px) 100vw, 33vw"><img 
+                src="images/Thumb AKA-IT workshop.jpg" 
+                alt="Thumbnail for AKA-IT workshop" 
+                class="w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-105" width="477" height="477" loading="lazy" decoding="async" /></picture>
+              <div class="absolute inset-0 bg-black/5 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <div class="w-12 h-12 bg-red-600/90 backdrop-blur-sm text-white rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300">
+                  <svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+              </div>
+              <a href="https://www.youtube.com/watch?v=qQyEVCp64ec" target="_blank" rel="noopener" class="absolute right-3 bottom-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-gray-800 shadow-sm hover:text-brand">Se på YouTube<span class="sr-only"> (åbner i nyt vindue)</span></a>
+            </div>
+          </div>
+
+          <div class="space-y-4 flex flex-col items-center w-full overflow-hidden">
+            <h2 class="text-sm font-semibold text-gray-900 text-center w-full truncate" title="Kort om risiko - illustreret">Kort om risiko - illustreret</h2>
+            <div
+              class="relative w-full aspect-video rounded-2xl overflow-hidden shadow-lg border border-gray-100 group cursor-pointer bg-white"
+              data-youtube-id="FzOL5-4STnQ"
+              data-youtube-title="Kort om risiko - illustreret"
+            >
+              <img
+                src="https://img.youtube.com/vi/FzOL5-4STnQ/hqdefault.jpg"
+                alt="Thumbnail for Kort om risiko - illustreret"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-black/5 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <div class="w-12 h-12 bg-red-600/90 backdrop-blur-sm text-white rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300">
+                  <svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+              </div>
+              <a href="https://www.youtube.com/watch?v=FzOL5-4STnQ" target="_blank" rel="noopener" class="absolute right-3 bottom-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-gray-800 shadow-sm hover:text-brand">Se på YouTube<span class="sr-only"> (åbner i nyt vindue)</span></a>
+            </div>
+          </div>
+
+          <div class="space-y-4 flex flex-col items-center w-full overflow-hidden">
+            <h2 class="text-sm font-semibold text-gray-900 text-center w-full truncate" title="Testniveauer & testpyramiden">Testniveauer & testpyramiden</h2>
+            <div
+              class="relative w-full aspect-video rounded-2xl overflow-hidden shadow-lg border border-gray-100 group cursor-pointer bg-white"
+              data-youtube-id="-PrmoiM-dJQ"
+              data-youtube-title="Testniveauer & testpyramiden"
+            >
+              <img
+                src="https://img.youtube.com/vi/-PrmoiM-dJQ/hqdefault.jpg"
+                alt="Thumbnail for Testniveauer & testpyramiden"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-black/5 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <div class="w-12 h-12 bg-red-600/90 backdrop-blur-sm text-white rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300">
+                  <svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+              </div>
+              <a href="https://www.youtube.com/watch?v=-PrmoiM-dJQ" target="_blank" rel="noopener" class="absolute right-3 bottom-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-gray-800 shadow-sm hover:text-brand">Se på YouTube<span class="sr-only"> (åbner i nyt vindue)</span></a>
+            </div>
+          </div>
+
+          <div class="space-y-4 flex flex-col items-center w-full overflow-hidden">
+            <h2 class="text-sm font-semibold text-gray-900 text-center w-full truncate" title="Lars om regressionstest (2020)">Lars om regressionstest (2020)</h2>
+            <div
+              class="relative w-full aspect-video rounded-2xl overflow-hidden shadow-lg border border-gray-100 group cursor-pointer bg-white"
+              data-youtube-id="iiTBvWGS2GA"
+              data-youtube-title="Lars om regressionstest 2020"
+            >
+              <picture><source type="image/webp" srcset="images/Thumb%20upscaled-480.webp 480w, images/Thumb%20upscaled-960.webp 960w, images/Thumb%20upscaled-1600.webp 1600w" sizes="(max-width: 767px) 100vw, 33vw"><img 
+                src="images/Thumb upscaled.png" 
+                alt="Thumbnail for Lars om regressionstest 2020" 
+                class="w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-105" width="1722" height="1722" loading="lazy" decoding="async" /></picture>
+              <div class="absolute inset-0 bg-black/5 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <div class="w-12 h-12 bg-red-600/90 backdrop-blur-sm text-white rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300">
+                  <svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+              </div>
+              <a href="https://www.youtube.com/watch?v=iiTBvWGS2GA" target="_blank" rel="noopener" class="absolute right-3 bottom-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-gray-800 shadow-sm hover:text-brand">Se på YouTube<span class="sr-only"> (åbner i nyt vindue)</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontakt" class="bg-brand-dark text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+        <div>
+          <img src="images/Logo Bjorstrup 13.png" alt="Bjorstrup.dk" class="h-12 w-auto mb-6 invert brightness-0" />
+          <p class="text-white/80 mb-6">Du er meget velkommen til at kontakte mig for en uforpligtende snak om jeres ønsker og behov for et kompetenceløft inden for test og kvalitetssikring af software.</p>
+        </div>
+        
+        <div>
+          <h2 class="text-xl font-semibold mb-6">Kontakt</h2>
+          <ul class="space-y-4">
+            <li class="flex items-center">
+              <svg class="w-5 h-5 text-white mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              <a href="tel:+4527208017" class="text-white/80 hover:text-white transition-colors">27 20 80 17</a>
+            </li>
+            <li class="flex items-center">
+              <svg class="w-5 h-5 text-white mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <a href="mailto:Lars@bjorstrup.dk" class="text-white/80 hover:text-white transition-colors">Lars@bjorstrup.dk</a>
+            </li>
+            <li class="flex items-center">
+              <svg class="w-5 h-5 text-white mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" /></svg>
+              <a href="https://bjorstrup.dk/" class="text-white/80 hover:text-white transition-colors">www.bjorstrup.dk</a>
+            </li>
+            <li class="flex items-start">
+              <svg class="w-5 h-5 text-white mr-3 mt-1 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+              <span class="text-white/80">Valbygårdsvej 45, 1.tv<br>2500 Valby</span>
+            </li>
+          </ul>
+        </div>
+        
+        <div>
+          <h2 class="text-xl font-semibold mb-6">Firmaoplysninger</h2>
+          <ul class="space-y-4">
+            <li class="flex items-center">
+              <svg class="w-5 h-5 text-white mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" /></svg>
+              <span class="text-white/80">CVR-nr: DK44239035</span>
+            </li>
+            <li class="flex items-start">
+              <svg class="w-5 h-5 text-white mr-3 mt-1 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg>
+              <span class="text-white/80">Lunar Bank<br>Reg.nr. 6695<br>Kontonr. 1013861354</span>
+            </li>
+          </ul>
+        </div>
+        
+        <div>
+          <h2 class="text-xl font-semibold mb-6">Følg med</h2>
+          <a href="https://www.linkedin.com/in/larsbjorstrup/" target="_blank" rel="noopener" class="inline-flex items-center text-white/80 hover:text-white transition-colors">
+            <svg class="w-6 h-6 mr-2 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            Forbind på LinkedIn<span class="sr-only"> (åbner i nyt vindue)</span>
+          </a>
+        </div>
+      </div>
+      
+      <div class="border-t border-white/20 mt-12 pt-8 text-center text-white/60 text-sm">
+        Bjorstrup.dk en del af EyeSnack ApS. Alle rettigheder forbeholdes.
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky-cta" aria-label="Hurtige handlinger">
+    <button id="mobile-menu-btn" class="mobile-menu-toggle-button" type="button" aria-label="&Aring;bn menu" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
+    <a href="mailto:Lars@bjorstrup.dk?subject=Book%20en%20uforpligtende%20snak" data-contact-open>Book en snak</a>
+  </div>
+  <div class="agenda-modal-backdrop contact-modal-backdrop" data-contact-modal hidden>
+    <div class="agenda-modal contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+      <button class="agenda-modal-close" type="button" aria-label="Luk kontaktformular" data-contact-close>&times;</button>
+      <h3 id="contact-modal-title">Book en uforpligtende snak</h3>
+      <p>Skriv kort om jeres team og hvad I gerne vil styrke, så vender jeg tilbage med et konkret næste skridt.</p>
+      <form class="lead-form contact-form" data-contact-form novalidate>
+        <div class="contact-form-grid">
+          <label>
+            <span>Navn</span>
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+          <label>
+            <span>Firma</span>
+            <input type="text" name="company" autocomplete="organization" required>
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label>
+            <span>Telefon <small>(valgfrit)</small></span>
+            <input type="tel" name="phone" autocomplete="tel">
+          </label>
+          <label class="contact-message">
+            <span>Besked</span>
+            <textarea name="message" rows="5" placeholder="Fx teamets størrelse, testudfordringer, AI-interesse eller ønsket kursusformat." required></textarea>
+          </label>
+        </div>
+        <label class="agenda-consent contact-consent">
+          <input type="checkbox" name="consent" required>
+          <span>Jeg accepterer, at bjorstrup.dk må kontakte mig om min besked.</span>
+        </label>
+        <div class="agenda-form-actions">
+          <button class="agenda-submit-button" type="submit" data-contact-submit>Send forespørgsel</button>
+          <p class="form-status" role="status" aria-live="polite" data-contact-status></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+
+    if (btn && menu) {
+      btn.addEventListener('click', () => {
+        const isOpen = menu.classList.toggle('hidden') === false;
+        btn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      const mobileLinks = menu.querySelectorAll('a, button');
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          menu.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+  </script>
+</body>
+</html>
