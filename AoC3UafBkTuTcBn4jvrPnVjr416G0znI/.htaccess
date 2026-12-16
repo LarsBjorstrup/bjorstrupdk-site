@@ -1,9 +1,0 @@
-<IfModule mod_headers.c>
-  Header always set X-Robots-Tag "noindex, nofollow"
-  Header always set Referrer-Policy "no-referrer"
-</IfModule>
-Options -Indexes
-
-<FilesMatch "\.(md|txt)$">
-  Require all denied
-</FilesMatch>
