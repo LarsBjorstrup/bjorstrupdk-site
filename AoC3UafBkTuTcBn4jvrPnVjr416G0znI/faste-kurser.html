@@ -19,10 +19,10 @@
   <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="agenda-designer.css?v=1.05">
+  <link rel="stylesheet" href="agenda-designer.css?v=1.06">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="app.js?v=1.05" defer></script>
-  <link rel="stylesheet" href="tailwind.css?v=1.05">
+  <script src="app.js?v=1.06" defer></script>
+  <link rel="stylesheet" href="tailwind.css?v=1.06">
 </head>
 <body class="course-page bg-white text-gray-800 antialiased" data-default-request-type="fixed_course">
   <nav class="site-navigation fixed z-50 pointer-events-none" aria-label="Prim&aelig;r navigation">
@@ -140,6 +140,7 @@
           <label class="contact-message"><span>Besked</span><textarea name="message" rows="5" required></textarea></label>
         </div>
         <label class="agenda-consent contact-consent"><input type="checkbox" name="consent" required><span>Jeg accepterer, at bjorstrup.dk må kontakte mig om min besked.</span></label><p class="contact-privacy">Om dine oplysninger: Når du sender, gemmer jeg navn, firma, e-mail, telefon (hvis udfyldt), besked, tidspunkt og dit kryds, så jeg kan svare dig. Du får normalt en automatisk kvittering fra kvittering@bjorstrup.dk på den e-mail, du har skrevet (højst én pr. adresse inden for 24 timer). I kvitteringsloggen gemmes kun en kode udledt af e-mailen, ikke selve adressen. Oplysningerne bruges kun til at besvare din henvendelse og sende kvitteringen.</p>
+        <p class="contact-privacy-link" style="margin:0.25rem 0 0;font-size:0.72rem;line-height:1.4;"><a href="privatliv.html" style="color:#6b7280;text-decoration:underline;">Privatlivsoplysninger</a></p>
         <div class="agenda-form-actions"><button class="agenda-submit-button" type="submit" data-contact-submit>Send forespørgsel</button><p class="form-status" role="status" aria-live="polite" data-contact-status></p></div>
       </form>
     </div>
