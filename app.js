@@ -1047,6 +1047,27 @@ function closeContactModal() {
   contactModalOpener = null;
 }
 
+// Forståelig besked på dansk, når databasen afviser indsendelsen (HTTP 400 m.fl.). Konstraintnavnet står i error.message.
+function contactErrorMessage(error) {
+  const code = String((error && error.code) || "");
+  const text = String((error && error.message) || "");
+  const status = Number(error && error.status) || 0;
+  const fallback = " eller " + CONTACT_FALLBACK_TEXT;
+  if (code === "23514") {
+    if (/name_synlig/.test(text)) return "Skriv dit navn med mindst ét bogstav eller ciffer.";
+    if (/company_synlig/.test(text)) return "Skriv firma med mindst ét synligt tegn (fx bogstaver, ciffer eller «-»).";
+    if (/message_synlig/.test(text)) return "Skriv en besked med mindst ét synligt tegn.";
+    if (/email_/.test(text)) return "Tjek, at e-mailadressen er skrevet rigtigt (fx navn@firma.dk).";
+    if (/enkeltlinje/.test(text)) return "Navn, firma, e-mail og telefon må kun stå på én linje.";
+    if (/laengde/.test(text)) return "En af teksterne er for lang. Forkort den og prøv igen," + fallback;
+    if (/consent/.test(text)) return "Sæt kryds ved, at du accepterer at blive kontaktet, før du sender.";
+    return "Nogle af oplysningerne blev ikke godkendt. Tjek felterne og prøv igen," + fallback;
+  }
+  if (code === "PT400" || status === 400) return "Forespørgslen blev afvist. Tjek felterne og prøv igen," + fallback;
+  if (code === "PT429" || status === 429) return "Der er mange henvendelser lige nu. Prøv igen om lidt," + fallback;
+  return "Beskeden kunne ikke gemmes lige nu. Prøv igen om lidt," + fallback;
+}
+
 async function handleContactSubmit(event) {
   event.preventDefault();
 
@@ -1057,6 +1078,8 @@ async function handleContactSubmit(event) {
     email: String(formData.get("email") || "").trim(),
     phone: String(formData.get("phone") || "").trim(),
     message: String(formData.get("message") || "").trim(),
+    // Fælde-felt: har et ikke-sigende HTML-navn (hp_f7), så autoudfyldning ikke gætter på det; sendes som kolonnen «website»
+    website: String(formData.get("hp_f7") || ""),
     consent_contact: formData.get("consent") === "on",
     status: "new",
   };
@@ -1081,7 +1104,7 @@ async function handleContactSubmit(event) {
   setContactSubmitState(false);
 
   if (error) {
-    setContactStatus("Beskeden kunne ikke gemmes lige nu. Prøv igen om lidt, eller " + CONTACT_FALLBACK_TEXT, "error");
+    setContactStatus(contactErrorMessage(error), "error");
     return;
   }
 

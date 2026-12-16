@@ -1618,6 +1618,13 @@
   margin-top: 0.15rem;
 }
 
+.contact-privacy {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #4b5563;
+}
+
 .open-courses-preview {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
@@ -1810,4 +1817,14 @@
 /* v1.02: <picture> påvirker ikke layoutet - billedet opfører sig som før */
 picture {
   display: contents;
+}
+
+/* Fælde-felt (honeypot) i kontaktformularen: skjult for mennesker uden display:none */
+.contact-extra-felt {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }

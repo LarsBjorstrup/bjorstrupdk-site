@@ -41,9 +41,9 @@
   
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="agenda-designer.css?v=20261123-headings">
+  <link rel="stylesheet" href="agenda-designer.css?v=1.07">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=1.07" defer></script>
 
   <style>
     body {
@@ -1201,7 +1201,7 @@
       <button class="agenda-modal-close" type="button" aria-label="Luk kontaktformular" data-contact-close>&times;</button>
       <h3 id="contact-modal-title">Book en uforpligtende snak</h3>
       <p>Skriv kort om jeres team og hvad I gerne vil styrke, så vender jeg tilbage med et konkret næste skridt.</p>
-      <form class="lead-form contact-form" data-contact-form novalidate>
+      <form class="lead-form contact-form" data-contact-form novalidate autocomplete="off">
         <div class="contact-form-grid">
           <label>
             <span>Navn</span>
@@ -1224,10 +1224,15 @@
             <textarea name="message" rows="5" placeholder="Fx teamets størrelse, testudfordringer, AI-interesse eller ønsket kursusformat." required></textarea>
           </label>
         </div>
+        <div class="contact-extra-felt" aria-hidden="true">
+          <input type="text" name="hp_f7" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" data-protonpass-ignore="true" readonly>
+        </div>
         <label class="agenda-consent contact-consent">
           <input type="checkbox" name="consent" required>
           <span>Jeg accepterer, at bjorstrup.dk må kontakte mig om min besked.</span>
         </label>
+        <p class="contact-privacy">Om dine oplysninger: Når du sender, gemmer jeg navn, firma, e-mail, telefon (hvis udfyldt), besked, tidspunkt og dit kryds, så jeg kan svare dig. Du får normalt en automatisk kvittering fra kvittering@bjorstrup.dk på den e-mail, du har skrevet (højst én pr. adresse inden for 24 timer). I kvitteringsloggen gemmes kun en kode udledt af e-mailen, ikke selve adressen. Oplysningerne bruges kun til at besvare din henvendelse og sende kvitteringen.</p>
+        <p class="contact-privacy-link" style="margin:0.25rem 0 0;font-size:0.72rem;line-height:1.4;"><a href="privatliv.html" style="color:#6b7280;text-decoration:underline;">Privatlivsoplysninger</a></p>
         <div class="agenda-form-actions">
           <button class="agenda-submit-button" type="submit" data-contact-submit>Send forespørgsel</button>
           <p class="form-status" role="status" aria-live="polite" data-contact-status></p>
